@@ -301,21 +301,45 @@ const faqs = [
               hidden={i !== 0}
             >
               <div class="try-map">
-                <p class="try-label">
-                  聊书真实生成 · 《{b.title}》 · {b.author}
-                </p>
-                <p class="try-highlight">{b.highlight}</p>
-                <img
-                  class="try-shot"
-                  src={b.image}
-                  alt={b.imageAlt}
-                  width={b.imageWidth}
-                  height={b.imageHeight}
-                  loading="lazy"
-                  decoding="async"
-                  data-zoomable
-                  title="点击放大查看原图"
-                />
+                <div class="try-meta">
+                  <p class="try-label">
+                    聊书真实生成 · 《{b.title}》 · {b.author}
+                  </p>
+                  <p class="try-highlight">{b.highlight}</p>
+                </div>
+                <div class="try-window">
+                  <div class="try-bar">
+                    <span class="try-dots" aria-hidden="true">
+                      <>
+                        <i />
+                        <i />
+                        <i />
+                      </>
+                    </span>
+                    <span class="try-bar-title">
+                      WorkBuddy · 聊书 — 《{b.title}》
+                    </span>
+                    <button
+                      type="button"
+                      class="try-zoom-btn"
+                      data-zoom-src={b.image}
+                      data-zoom-alt={b.imageAlt}
+                    >
+                      放大查看 ↗
+                    </button>
+                  </div>
+                  <img
+                    class="try-shot"
+                    src={b.image}
+                    alt={b.imageAlt}
+                    width={b.imageWidth}
+                    height={b.imageHeight}
+                    loading="lazy"
+                    decoding="async"
+                    data-zoomable
+                    title="点击放大查看原图"
+                  />
+                </div>
               </div>
             </div>
           ))
@@ -676,6 +700,15 @@ const faqs = [
           img.addEventListener("click", () => {
             dialogImg.src = img.currentSrc || img.src;
             dialogImg.alt = img.alt;
+            dialog.showModal();
+          });
+        });
+      root
+        .querySelectorAll<HTMLButtonElement>("button[data-zoom-src]")
+        .forEach(btn => {
+          btn.addEventListener("click", () => {
+            dialogImg.src = btn.dataset.zoomSrc ?? "";
+            dialogImg.alt = btn.dataset.zoomAlt ?? "";
             dialog.showModal();
           });
         });
@@ -1216,7 +1249,78 @@ const faqs = [
 
   @media (min-width: 768px) {
     .try {
-      padding: 1.75rem;
+      padding: 2rem 2.25rem 2.25rem;
+    }
+  }
+
+  .try-meta {
+    max-width: 44rem;
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  .try-window {
+    max-width: 44rem;
+    margin: 1.25rem auto 0;
+    overflow: hidden;
+    border: 1px solid var(--ls-line-strong);
+    border-radius: 16px;
+    background: #fff;
+    box-shadow:
+      0 2px 6px var(--ls-shadow-sm),
+      0 24px 48px -28px var(--ls-shadow);
+  }
+
+  .try-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.6rem 0.9rem;
+    border-bottom: 1px solid #eceae4;
+    background: #f8f7f3;
+    color: #6b7280;
+    font-size: 0.76rem;
+  }
+
+  .try-dots {
+    display: inline-flex;
+    gap: 0.35rem;
+  }
+
+  .try-dots i {
+    display: block;
+    width: 9px;
+    height: 9px;
+    border-radius: 999px;
+    background: #d6d3cb;
+  }
+
+  .try-bar-title {
+    overflow: hidden;
+    font-weight: 500;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .try-zoom-btn {
+    flex-shrink: 0;
+    padding: 0.15rem 0.55rem;
+    border: 1px solid #dedad0;
+    border-radius: 6px;
+    background: #fff;
+    color: #374151;
+    font-size: 0.74rem;
+    font-weight: 600;
+    transition:
+      background-color 150ms ease-out,
+      border-color 150ms ease-out;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .try-zoom-btn:hover {
+      border-color: #9ca3af;
+      background: #f3f4f6;
     }
   }
 
@@ -1224,9 +1328,6 @@ const faqs = [
     display: block;
     width: 100%;
     height: auto;
-    margin-top: 0.9rem;
-    border: 1px solid var(--ls-line);
-    border-radius: 14px;
     background: #fff;
   }
 

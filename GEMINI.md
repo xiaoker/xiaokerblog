@@ -7,7 +7,9 @@
 | 路径 | 用途 | 维护要求 |
 | :--- | :--- | :--- |
 | `src/data/blog/*.md` | **唯一正式文章目录** | 所有新文章必须放这里，文件名使用小写英文 kebab-case（直接决定 `/posts/<slug>/` URL） |
-| `public/images/` | **文章配图目录** | 新文章配图与封面图放这里，在 Markdown 中使用 `/images/<filename>` 引用（原生 `<img>`，参见 `astro.config.ts`） |
+| `src/pages/products/*.astro` | **独立产品推广页目录** | 非博客文章的产品落地页放这里（对应 `/products/<slug>/`），与博客文章严格隔离 |
+| `public/images/` | **博客文章配图目录** | 新文章配图与封面图放这里，在 Markdown 中使用 `/images/<filename>` 引用（原生 `<img>`，参见 `astro.config.ts`） |
+| `public/images/products/<slug>/` | **产品专属图片目录** | 各独立产品页的 LOGO、截图与封面图按产品子目录存放，不与博客文章配图混放 |
 | `public/images/site/` | 站点通用视觉资源 | 存放头像、Logo、默认 OG 图等 |
 | `src/config.ts` | 站点核心配置 | 站点标题、描述、时区（`Asia/Shanghai`）、每页条数、动态 OG 开关等 |
 | `src/content.config.ts` | 文章 Frontmatter Schema | Zod 校验规则；新增或修改文章必须严格满足该 schema |

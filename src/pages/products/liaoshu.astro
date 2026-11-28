@@ -1,0 +1,1942 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Footer from "@/components/Footer.astro";
+import { SITE } from "@/config";
+
+const WORKBUDDY_URL =
+  "https://www.workbuddy.cn/share/asset?shareCode=16ZNyXLkWahWYrCAXumB8S&sig=SErI7BD4WCjTK7uA";
+const SKILL_NAME = "聊书-轻松读懂一本书";
+
+/* ① 触发：先说中读者心里的那根刺（内部触发） */
+const pains = [
+  {
+    title: "书买了一堆，都在书架上吃灰",
+    body: "都看不下去几页，更别提读完了。",
+  },
+  {
+    title: "读完几天后，就说不出讲了什么",
+    body: "合上书那一刻好像懂了，过几天只剩一个书名。",
+  },
+  {
+    title: "让 AI 总结，用的时候还是想不起来",
+    body: "看摘要时频频点头，真遇到问题，脑子里一片空白。",
+  },
+];
+
+/* 承接「读法该换了」：为什么要用「聊书」的三个原因 */
+const reasons = [
+  {
+    title: "学习的本质是“用”，而不是“读完”",
+    body: "和 AI 互动着学，边聊边练，学习效果会比被动翻书好得多。",
+  },
+  {
+    title: "很多书根本不值得逐字逐句看完",
+    body: "搞懂它的核心框架和方法就够了，我们没有那么多时间。",
+  },
+  {
+    title: "把时间留给真正的好书",
+    body: "值得你反复读、刻意练习的书其实不多——这恰恰也是聊书最擅长的。",
+  },
+];
+
+/* ② 行动 + ③ 酬赏：三本真实拆书「寻宝图」展示 */
+const books = [
+  {
+    id: "sapiens",
+    title: "人类简史",
+    author: "尤瓦尔·赫拉利",
+    highlight:
+      "四幕剧一条主线：把几十万年人类史压成「认知革命 → 农业革命 → 融合统一 → 科学革命」。",
+    image: "/images/products/liaoshu/map-sapiens.jpg",
+    imageWidth: 1024,
+    imageHeight: 864,
+    imageAlt:
+      "聊书生成的《人类简史》全书四幕剧认知地图：认知革命、农业革命、融合统一、科学革命",
+  },
+  {
+    id: "logic",
+    title: "底层逻辑",
+    author: "刘润",
+    highlight:
+      "全书总开关：先提炼出「底层逻辑 + 环境变量 = 方法论」，后面五章都是在给这个公式填血肉。",
+    image: "/images/products/liaoshu/map-logic.jpg",
+    imageWidth: 1024,
+    imageHeight: 668,
+    imageAlt:
+      "聊书生成的《底层逻辑》核心总纲图：底层逻辑（变中不变）+ 环境变量（会变的参数）= 方法论（输出的答案）",
+  },
+  {
+    id: "wangyangming",
+    title: "知行合一王阳明",
+    author: "度阴山",
+    highlight:
+      "从故事到方法：把人物传记拆成「四场硬仗验证 + 两个外篇法门」的两步论证链。",
+    image: "/images/products/liaoshu/map-wangyangming.jpg",
+    imageWidth: 1024,
+    imageHeight: 851,
+    imageAlt:
+      "聊书生成的《知行合一王阳明》全书认知地图：序章心学诞生、生平与事功四场硬仗、外篇心学应用与法门",
+  },
+];
+
+/* ③ 多变的酬赏：每一步都给读者一点新的收获 */
+const steps = [
+  {
+    title: "先画出全书「寻宝图」",
+    body: "核心问题、作者答案、关键支点，全书逻辑一张图看清。",
+    reward: "一眼看清全书",
+  },
+  {
+    title: "一次只聚焦一个核心点",
+    body: "讲之前先抛一个小问题让你猜，再展开讲。",
+    reward: "带着好奇往下听",
+  },
+  {
+    title: "5 级理解度自测",
+    body: "讲完带你做测试，没懂就换个角度再讲一遍。",
+    reward: "每升一级，都知道自己真懂了",
+  },
+  {
+    title: "三步实战，带走一套招式",
+    body: "复刻作者的思考方式，生成结构化总结和使用场景。",
+    reward: "以后遇到事，知道用哪一招",
+  },
+];
+
+/* 动机：回应最大的疑问（精简 4 维，2 秒扫完） */
+const vsSummary = [
+  {
+    dim: "你的角色",
+    summary: "被动看一篇摘要",
+    liaoshu: "主动参与，先猜再听",
+  },
+  {
+    dim: "拿到什么",
+    summary: "零散的结论和要点",
+    liaoshu: "作者的逻辑框架和关键支点",
+  },
+  {
+    dim: "懂没懂",
+    summary: "没人检查，看完以为懂了",
+    liaoshu: "5 级自测，没懂换角度再讲",
+  },
+  {
+    dim: "过后",
+    summary: "很快忘光，遇事想不起",
+    liaoshu: "聊过练过，知道何时用哪一招",
+  },
+];
+
+const priceFeatures = [
+  "全书认知地图 + 关键支点",
+  "互动先猜再讲 + 5 级自测",
+  "三步实战复刻作者思维",
+  "零基础，发一句书名即用",
+];
+
+const faqs = [
+  {
+    q: "需要准备什么才能用？",
+    a: "在电脑上安装腾讯 WorkBuddy 客户端，从技能市场获取「聊书」即可，不需要任何配置。",
+  },
+  {
+    q: "需要先读过这本书吗？",
+    a: "不需要。没读过的书，可以先用它看全书地图，判断值不值得精读；读过的书，可以用它复盘、做实践练习。",
+  },
+  {
+    q: "聊完一本书要多久？",
+    a: "想快速了解，最快 15 分钟就能抓住全书框架；想系统吃透，一般 2 小时左右。节奏由你决定，随时可以打断、追问或跳过。",
+  },
+  {
+    q: "什么书效果最好？",
+    a: "非虚构类效果最好，比如商业、心理、投资、方法论和社科。小说等文学作品更适合自己完整地读。",
+  },
+  {
+    q: "一次获取能用多久？",
+    a: "一次获取后可以无限次使用，书单里的每一本都能聊（以 WorkBuddy 页面说明为准）。",
+  },
+];
+---
+
+<Layout
+  title={`聊书 - 轻松读懂一本书 | ${SITE.title}`}
+  description="AI 时代，新学习方法。发一句「带我读《书名》」，像聊天一样把一本书学到手，最快 15 分钟抓住全书框架。已上架腾讯 WorkBuddy。"
+  ogImage="/images/products/liaoshu/cover.jpg"
+>
+  <Header />
+  <main id="main-content" class="ls-layout">
+    <div class="ls">
+      <!-- ① 触发：居中编辑风首屏 + 真实技能画框 -->
+      <section class="hero panel" aria-labelledby="ls-title">
+        <div class="hero-copy">
+          <div class="brand-pill">
+            <img
+              class="brand-logo"
+              src="/images/products/liaoshu/logo.jpg"
+              alt="聊书-轻松读懂一本书 图标"
+              width="28"
+              height="28"
+              decoding="async"
+            />
+            <strong class="brand-name">{SKILL_NAME}</strong>
+            <span class="brand-sep" aria-hidden="true">·</span>
+            <span class="brand-tag">已上架 WorkBuddy</span>
+          </div>
+          <h1 id="ls-title">
+            <span class="h1-line">AI 时代，全新读书方法</span>
+            <span class="h1-line">像聊天一样，把一本书<mark>学到手</mark></span>
+          </h1>
+          <p class="lead">
+            发一句「带我读《书名》」，你的 1 对 1 AI 阅读导师陪你边聊边练。
+          </p>
+          <ul class="hero-points" aria-label="核心卖点">
+            <li>最快 15 分钟抓住全书框架</li>
+            <li>1 对 1 互动自测不遗忘</li>
+            <li>内化成随手能用的思维模型</li>
+          </ul>
+          <div class="cta-row">
+            <a class="btn btn-accent" href="#get">
+              早鸟价 ¥39 · 终身买断
+              <span aria-hidden="true">→</span>
+            </a>
+            <a class="btn btn-primary" href="#try">
+              先看拆书效果
+              <span aria-hidden="true">↓</span>
+            </a>
+          </div>
+          <p class="proof">作者用这套方法半年学了近 100 本书，每天都在用</p>
+        </div>
+
+        <div class="hero-stage">
+          <figure class="hero-card">
+            <img
+              src="/images/products/liaoshu/skill-card.png"
+              alt="腾讯 WorkBuddy 中的「聊书-轻松读懂一本书」技能卡片"
+              width="1024"
+              height="440"
+              decoding="async"
+            />
+          </figure>
+        </div>
+      </section>
+
+      <!-- ① 触发：痛点镜像 -->
+      <section aria-labelledby="ls-pain">
+        <header class="sec-head">
+          <p class="eyebrow">SOUND FAMILIAR?</p>
+          <h2 id="ls-pain">你是不是也有类似的情况？</h2>
+        </header>
+        <div class="grid-3">
+          {
+            pains.map(p => (
+              <article class="card pain">
+                <h3>{p.title}</h3>
+                <p>{p.body}</p>
+              </article>
+            ))
+          }
+        </div>
+        <p class="reframe">
+          不是你不够自律，<mark>是方法该换了。</mark>
+        </p>
+      </section>
+
+      <!-- 承接：为什么用「聊书」 -->
+      <section aria-labelledby="ls-why">
+        <header class="sec-head">
+          <p class="eyebrow">WHY LIAOSHU</p>
+          <h2 id="ls-why">为什么不用传统方式读书，而是用「聊书」？</h2>
+        </header>
+        <div class="grid-3">
+          {
+            reasons.map((r, i) => (
+              <article class="card reason">
+                <span class="num">0{i + 1}</span>
+                <h3>{r.title}</h3>
+                <p>{r.body}</p>
+              </article>
+            ))
+          }
+        </div>
+      </section>
+
+      <!-- ② 行动 + ③ 酬赏：真实寻宝图展示 -->
+      <section id="try" aria-labelledby="ls-try">
+        <header class="sec-head">
+          <p class="eyebrow">BOOK MAPS</p>
+          <h2 id="ls-try">「聊书」帮你一眼看清全书骨架</h2>
+          <p class="sec-sub">
+            不管多厚的书，聊书都会先把全书逻辑画成一张「寻宝地图」。看看真实效果：
+          </p>
+        </header>
+
+        <div class="tabs-wrap">
+          <div class="tabs" role="tablist" aria-label="选择一本书">
+            {
+              books.map((b, i) => (
+                <button
+                  type="button"
+                  class="tab"
+                  role="tab"
+                  id={`ls-tab-${b.id}`}
+                  aria-controls={`ls-panel-${b.id}`}
+                  aria-selected={i === 0 ? "true" : "false"}
+                  tabindex={i === 0 ? 0 : -1}
+                >
+                  《{b.title}》
+                </button>
+              ))
+            }
+          </div>
+        </div>
+
+        {
+          books.map((b, i) => (
+            <div
+              class="try panel"
+              role="tabpanel"
+              id={`ls-panel-${b.id}`}
+              aria-labelledby={`ls-tab-${b.id}`}
+              hidden={i !== 0}
+            >
+              <div class="try-map">
+                <p class="try-label">
+                  聊书真实生成 · 《{b.title}》 · {b.author}
+                </p>
+                <p class="try-highlight">{b.highlight}</p>
+                <img
+                  class="try-shot"
+                  src={b.image}
+                  alt={b.imageAlt}
+                  width={b.imageWidth}
+                  height={b.imageHeight}
+                  loading="lazy"
+                  decoding="async"
+                  data-zoomable
+                  title="点击放大查看原图"
+                />
+              </div>
+            </div>
+          ))
+        }
+        <p class="try-note">
+          以上均为 WorkBuddy
+          中「聊书」真实生成的全书认知地图截图，点击图片可放大查看。
+        </p>
+      </section>
+
+      <!-- ③ 酬赏：四步通关 -->
+      <section aria-labelledby="ls-steps">
+        <header class="sec-head">
+          <p class="eyebrow">HOW IT WORKS</p>
+          <h2 id="ls-steps">像游戏通关一样，聊透一本书</h2>
+          <p class="sec-sub">以用为学，才叫读书，否则只是翻书。</p>
+        </header>
+        <ol class="steps">
+          {
+            steps.map((s, i) => (
+              <li class="step">
+                <span class="step-no">{i + 1}</span>
+                <div>
+                  <h3>{s.title}</h3>
+                  <p>{s.body}</p>
+                  <span class="reward">你会得到：{s.reward}</span>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+      </section>
+
+      <!-- 动机：回应疑问 -->
+      <section aria-labelledby="ls-vs">
+        <header class="sec-head">
+          <p class="eyebrow">VS AI SUMMARY</p>
+          <h2 id="ls-vs">比 AI 总结一本书好在哪？</h2>
+          <p class="sec-sub">
+            总结给你的是答案，聊书带你走一遍作者得出答案的过程。
+          </p>
+        </header>
+        <div class="vs-wrap">
+          <table class="vs">
+            <thead>
+              <tr>
+                <th scope="col"><span class="sr-only">对比项</span></th>
+                <th scope="col" class="vs-summary">直接让 AI 总结</th>
+                <th scope="col" class="vs-liaoshu">用聊书</th>
+              </tr>
+            </thead>
+            <tbody>
+              {
+                vsSummary.map(row => (
+                  <tr>
+                    <th scope="row">{row.dim}</th>
+                    <td class="vs-summary">{row.summary}</td>
+                    <td class="vs-liaoshu">{row.liaoshu}</td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+        <p class="vs-foot">
+          总结适合快速了解一本书讲了什么；想真正学会、以后用得上，就需要聊。
+        </p>
+      </section>
+
+      <!-- 提示：价格 + 稀缺 -->
+      <section id="get" aria-labelledby="ls-price">
+        <div class="price-card">
+          <img
+            class="price-logo"
+            src="/images/products/liaoshu/logo.jpg"
+            alt="聊书-轻松读懂一本书 图标"
+            width="56"
+            height="56"
+            loading="lazy"
+            decoding="async"
+          />
+          <p class="price-title">{SKILL_NAME}</p>
+          <span class="tag">限时早鸟价</span>
+          <h2 id="ls-price" class="sr-only">价格</h2>
+          <p class="price">
+            <span class="cur">¥</span><span class="amount">39</span>
+          </p>
+          <p class="price-sub">不到一本纸质书的价格 · 终身买断</p>
+          <p class="price-sub2">一次获取 · 陪你读透书单里每一本书</p>
+          <ul class="marks marks-ok price-list">
+            {priceFeatures.map(t => <li>{t}</li>)}
+          </ul>
+          <a
+            class="btn btn-accent btn-block"
+            href={WORKBUDDY_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            前往 WorkBuddy 获取
+            <span aria-hidden="true">→</span>
+          </a>
+          <p class="price-guide">
+            还没装 WorkBuddy？<a href="#how">查看三步安装指引 ↓</a>
+          </p>
+          <p class="note">
+            适合商业、投资、心理、社科等非虚构书籍 · 价格以 WorkBuddy
+            页面实际显示为准
+          </p>
+        </div>
+      </section>
+
+      <!-- 能力：三步开始（紧凑横向 3 栏 + 真实指引图） -->
+      <section id="how" aria-labelledby="ls-how">
+        <header class="sec-head">
+          <p class="eyebrow">GET STARTED</p>
+          <h2 id="ls-how">三步开始你的第一本书</h2>
+        </header>
+        <ol class="install-grid">
+          <li class="card">
+            <span class="num">STEP 1</span>
+            <h3>装好 WorkBuddy</h3>
+            <p>先在电脑上安装客户端。</p>
+            <a
+              class="btn install-cta install-cta-soft"
+              href="https://www.workbuddy.cn/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              前往官网下载
+              <span aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li class="card">
+            <span class="num">STEP 2</span>
+            <h3>获取「聊书」</h3>
+            <p>
+              也可在技能市场搜 <code>聊书-轻松读懂一本书</code>
+            </p>
+            <a
+              class="btn btn-accent install-cta"
+              href={WORKBUDDY_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              一键唤起获取
+              <span aria-hidden="true">→</span>
+            </a>
+          </li>
+          <li class="card">
+            <span class="num">STEP 3</span>
+            <h3>发一句话开聊</h3>
+            <p>随时可打断、追问或跳过。</p>
+            <div class="install-pill">带我读《书名》</div>
+          </li>
+        </ol>
+        <figure class="install-shot panel">
+          <img
+            class="shot"
+            src="/images/products/liaoshu/install-workbuddy.png"
+            alt="在 WorkBuddy 中依次点击「专家·技能·连接器」「技能」，搜索并打开聊书"
+            width="1080"
+            height="209"
+            loading="lazy"
+            decoding="async"
+            data-zoomable
+            title="点击放大查看原图"
+          />
+          <figcaption class="shot-cap">
+            如未自动唤起，也可按上图在技能市场手动搜索获取（点击图片可放大）
+          </figcaption>
+        </figure>
+      </section>
+
+      <!-- FAQ -->
+      <section aria-labelledby="ls-faq">
+        <header class="sec-head">
+          <p class="eyebrow">FAQ</p>
+          <h2 id="ls-faq">常见问题</h2>
+        </header>
+        <div class="faq">
+          {
+            faqs.map(f => (
+              <details>
+                <summary>{f.q}</summary>
+                <p>{f.a}</p>
+              </details>
+            ))
+          }
+        </div>
+      </section>
+
+      <!-- 好感：作者 -->
+      <section class="author panel" aria-labelledby="ls-author">
+        <img
+          src="/images/site/xiaoker-avatar.jpg"
+          alt="啸傲"
+          width="72"
+          height="72"
+          loading="lazy"
+        />
+        <div>
+          <h2 id="ls-author">关于作者</h2>
+          <p>
+            我是啸傲。去年 12 月开始，我不再按传统方式读书，用 AI 拆解和学习了近
+            100 本书。聊书就是这半年里我每天都在用、一点点打磨出来的方法。
+          </p>
+          <a href="/posts/chat-100-books-with-ai/">读读这个技能背后的故事 →</a>
+        </div>
+      </section>
+
+      <!-- ④ 投入：写下自己的书，装好下一次触发 -->
+      <section class="final panel" aria-labelledby="ls-final">
+        <h2 id="ls-final">你想先聊哪本书？</h2>
+        <p>写下那本一直想读、却没读完的书，第一句话帮你准备好。</p>
+        <div class="invest">
+          <label class="sr-only" for="ls-book">书名</label>
+          <input
+            id="ls-book"
+            type="text"
+            maxlength="40"
+            placeholder="比如：人类简史"
+            autocomplete="off"
+          />
+          <div class="prompt">
+            <span id="ls-prompt-out"
+              >带我读《<span id="ls-book-out">书名</span>》</span
+            >
+            <button
+              type="button"
+              class="copy"
+              data-copy-target="ls-prompt-out"
+              aria-label="复制这句话"
+            >
+              复制
+            </button>
+          </div>
+        </div>
+        <a
+          class="btn btn-primary"
+          href={WORKBUDDY_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          去 WorkBuddy 开聊
+          <span aria-hidden="true">→</span>
+        </a>
+        <p class="final-note">
+          复制后，在 WorkBuddy 里打开聊书，粘贴发送即可。
+        </p>
+      </section>
+
+      <!-- 提示：滚动后出现的悬浮入口 -->
+      <div class="sticky-cta" data-sticky aria-hidden="true">
+        <img
+          class="sticky-logo"
+          src="/images/products/liaoshu/logo.jpg"
+          alt=""
+          width="26"
+          height="26"
+          aria-hidden="true"
+        />
+        <span>限时早鸟 · 一次获取无限次用</span>
+        <a href="#get" tabindex="-1">早鸟价 ¥39 →</a>
+      </div>
+
+      <!-- 原生高清图片灯箱 -->
+      <dialog class="lightbox" data-lightbox aria-label="图片放大预览">
+        <button
+          type="button"
+          class="lightbox-close"
+          data-lightbox-close
+          aria-label="关闭预览"
+        >
+          ✕
+        </button>
+        <img data-lightbox-img alt="" />
+      </dialog>
+    </div>
+  </main>
+  <Footer />
+</Layout>
+
+<script>
+  function initLiaoshu() {
+    const root = document.querySelector<HTMLElement>(".ls");
+    if (!root || root.dataset.bound) return;
+    root.dataset.bound = "true";
+
+    /* 复制按钮 */
+    root
+      .querySelectorAll<HTMLButtonElement>("button[data-copy-target]")
+      .forEach(btn => {
+        const label = btn.textContent?.trim() ?? "复制";
+        btn.addEventListener("click", async () => {
+          const target = document.getElementById(btn.dataset.copyTarget ?? "");
+          const text = target?.textContent?.trim() ?? "";
+          try {
+            await navigator.clipboard.writeText(text);
+            btn.textContent = "已复制";
+          } catch {
+            btn.textContent = "复制失败";
+          }
+          window.setTimeout(() => {
+            btn.textContent = label;
+          }, 1600);
+        });
+      });
+
+    /* 选书标签 */
+    const tabs = Array.from(
+      root.querySelectorAll<HTMLButtonElement>('[role="tab"]')
+    );
+    const selectTab = (tab: HTMLButtonElement) => {
+      tabs.forEach(t => {
+        const on = t === tab;
+        t.setAttribute("aria-selected", String(on));
+        t.tabIndex = on ? 0 : -1;
+        const panel = document.getElementById(
+          t.getAttribute("aria-controls") ?? ""
+        );
+        if (panel) panel.hidden = !on;
+      });
+    };
+    tabs.forEach((tab, i) => {
+      tab.addEventListener("click", () => selectTab(tab));
+      tab.addEventListener("keydown", e => {
+        if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+        e.preventDefault();
+        const step = e.key === "ArrowRight" ? 1 : -1;
+        const next = tabs[(i + step + tabs.length) % tabs.length];
+        selectTab(next);
+        next.focus();
+      });
+    });
+
+    /* 写下你的书 */
+    const input = root.querySelector<HTMLInputElement>("#ls-book");
+    const out = root.querySelector<HTMLElement>("#ls-book-out");
+    input?.addEventListener("input", () => {
+      const value = input.value.replace(/[《》]/g, "").trim();
+      if (out) out.textContent = value || "书名";
+    });
+
+    /* 图片点击放大灯箱 */
+    const dialog = root.querySelector<HTMLDialogElement>("[data-lightbox]");
+    const dialogImg = dialog?.querySelector<HTMLImageElement>(
+      "[data-lightbox-img]"
+    );
+    const closeBtn = dialog?.querySelector<HTMLButtonElement>(
+      "[data-lightbox-close]"
+    );
+    if (dialog && dialogImg) {
+      root
+        .querySelectorAll<HTMLImageElement>("img[data-zoomable]")
+        .forEach(img => {
+          img.addEventListener("click", () => {
+            dialogImg.src = img.currentSrc || img.src;
+            dialogImg.alt = img.alt;
+            dialog.showModal();
+          });
+        });
+      closeBtn?.addEventListener("click", () => dialog.close());
+      dialog.addEventListener("click", e => {
+        if (e.target === dialog || e.target === dialogImg) dialog.close();
+      });
+    }
+
+    /* 悬浮入口：离开首屏后出现，到价格区和结尾时隐藏 */
+    const bar = root.querySelector<HTMLElement>("[data-sticky]");
+    const hero = root.querySelector(".hero");
+    const blockers = root.querySelectorAll("#get, .final");
+    if (!bar || !hero || !("IntersectionObserver" in window)) return;
+
+    let heroVisible = true;
+    const visibleBlockers = new Set<Element>();
+    const link = bar.querySelector("a");
+    const update = () => {
+      const show = !heroVisible && visibleBlockers.size === 0;
+      bar.classList.toggle("is-visible", show);
+      bar.setAttribute("aria-hidden", String(!show));
+      link?.setAttribute("tabindex", show ? "0" : "-1");
+    };
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.target === hero) {
+          heroVisible = entry.isIntersecting;
+        } else if (entry.isIntersecting) {
+          visibleBlockers.add(entry.target);
+        } else {
+          visibleBlockers.delete(entry.target);
+        }
+      });
+      update();
+    });
+    io.observe(hero);
+    blockers.forEach(b => io.observe(b));
+    document.addEventListener("astro:before-swap", () => io.disconnect(), {
+      once: true,
+    });
+  }
+
+  document.addEventListener("astro:page-load", initLiaoshu);
+</script>
+
+<style>
+  /* 产品落地页专属容器宽度（1024px），摆脱博客单栏 832px 窄列导致的挤压与折行 */
+  .ls-layout {
+    width: 100%;
+    max-width: 64rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+
+  .ls {
+    --ls-paper: #faf8ec;
+    --ls-paper-2: #f2eedf;
+    --ls-card: #fffdf7;
+    --ls-ink: #26302a;
+    --ls-ink-soft: #5f6862;
+    --ls-green: #4f6f5b;
+    --ls-green-soft: #e3eadf;
+    --ls-on-green: #ffffff;
+    --ls-orange: #c95f2a;
+    --ls-orange-soft: #f5d9c2;
+    --ls-line: #e7e1cd;
+    --ls-line-strong: #d6cfb8;
+    --ls-dot: rgba(79, 111, 91, 0.12);
+    --ls-shadow: rgba(38, 48, 42, 0.22);
+    --ls-shadow-sm: rgba(38, 48, 42, 0.08);
+    --ls-orange-glow: rgba(201, 95, 42, 0.28);
+
+    display: flex;
+    flex-direction: column;
+    gap: 5rem;
+    padding-block: 1.5rem 5rem;
+    color: var(--ls-ink);
+  }
+
+  :global(html[data-theme="dark"]) .ls {
+    --ls-paper: #262d3d;
+    --ls-paper-2: #2c3446;
+    --ls-card: #283041;
+    --ls-ink: #eceee8;
+    --ls-ink-soft: #aab1bd;
+    --ls-green: #8fb59c;
+    --ls-green-soft: rgba(143, 181, 156, 0.14);
+    --ls-on-green: #17201b;
+    --ls-orange: #f08a4b;
+    --ls-orange-soft: rgba(240, 138, 75, 0.28);
+    --ls-line: #343c51;
+    --ls-line-strong: #434c63;
+    --ls-dot: rgba(143, 181, 156, 0.08);
+    --ls-shadow: rgba(0, 0, 0, 0.48);
+    --ls-shadow-sm: rgba(0, 0, 0, 0.24);
+    --ls-orange-glow: rgba(240, 138, 75, 0.28);
+  }
+
+  .panel {
+    border: 1px solid var(--ls-line);
+    border-radius: 24px;
+    background: var(--ls-paper);
+    box-shadow: 0 1px 2px var(--ls-shadow-sm);
+  }
+
+  .ls mark {
+    padding: 0 0.08em;
+    background: linear-gradient(transparent 55%, var(--ls-orange-soft) 55%);
+    color: inherit;
+  }
+
+  /* ---------- Hero (Centered Editorial + Studio Stage) ---------- */
+  .hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2.25rem;
+    padding: 2.5rem 1.25rem 2rem;
+    background-image:
+      radial-gradient(
+        ellipse 70% 50% at 50% 0%,
+        color-mix(in srgb, var(--ls-orange-soft) 35%, transparent),
+        transparent 70%
+      ),
+      radial-gradient(var(--ls-dot) 1px, transparent 1px);
+    background-size:
+      100% 100%,
+      18px 18px;
+    text-align: center;
+  }
+
+  @media (min-width: 768px) {
+    .hero {
+      gap: 2.75rem;
+      padding: 3.75rem 3rem 3rem;
+    }
+  }
+
+  .hero-copy {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 42rem;
+  }
+
+  .brand-pill {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.3rem 0.9rem 0.3rem 0.35rem;
+    border: 1px solid var(--ls-line-strong);
+    border-radius: 999px;
+    background: var(--ls-card);
+    box-shadow: 0 2px 8px -2px var(--ls-shadow-sm);
+    font-size: 0.82rem;
+    line-height: 1.3;
+  }
+
+  .brand-logo {
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    border-radius: 999px;
+    object-fit: cover;
+  }
+
+  .brand-name {
+    color: var(--ls-ink);
+    font-weight: 700;
+  }
+
+  .brand-sep {
+    color: var(--ls-line-strong);
+  }
+
+  .brand-tag {
+    color: var(--ls-green);
+    font-weight: 600;
+  }
+
+  .hero h1 {
+    margin-top: 1.35rem;
+    font-size: clamp(1.75rem, 4.4vw, 2.8rem);
+    font-weight: 800;
+    line-height: 1.28;
+    letter-spacing: -0.01em;
+  }
+
+  .h1-line {
+    display: block;
+  }
+
+  .lead {
+    max-width: 34rem;
+    margin-top: 1rem;
+    color: var(--ls-ink-soft);
+    font-size: clamp(0.98rem, 2vw, 1.08rem);
+    line-height: 1.7;
+    text-wrap: balance;
+  }
+
+  .hero-points {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.55rem;
+    margin-top: 1.1rem;
+  }
+
+  .hero-points li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.3rem 0.8rem;
+    border: 1px solid var(--ls-line);
+    border-radius: 999px;
+    background: var(--ls-card);
+    color: var(--ls-ink);
+    font-size: 0.84rem;
+    font-weight: 500;
+  }
+
+  .hero-points li::before {
+    content: "✓";
+    color: var(--ls-green);
+    font-weight: 700;
+  }
+
+  .cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.85rem;
+    margin-top: 1.75rem;
+  }
+
+  .proof {
+    margin-top: 1rem;
+    color: var(--ls-ink-soft);
+    font-size: 0.84rem;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    padding: 0.78rem 1.5rem;
+    border-radius: 12px;
+    font-size: 0.98rem;
+    font-weight: 600;
+    line-height: 1.4;
+    white-space: nowrap;
+    text-decoration: none;
+    transition:
+      transform 160ms ease-out,
+      box-shadow 200ms ease-out,
+      background-color 200ms ease-out,
+      filter 200ms ease-out;
+  }
+
+  .btn:active {
+    transform: scale(0.97);
+  }
+
+  .btn-primary {
+    background: var(--ls-ink);
+    color: var(--ls-paper);
+  }
+
+  .btn-accent {
+    background: var(--ls-orange);
+    color: #fff;
+    box-shadow: 0 10px 24px -8px var(--ls-orange-glow);
+  }
+
+  .btn-block {
+    width: 100%;
+    margin-top: 1.5rem;
+    padding-block: 0.85rem;
+    font-size: 1.02rem;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 24px -10px var(--ls-shadow);
+    }
+    .btn-accent:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 26px -8px var(--ls-orange-glow);
+      filter: brightness(1.04);
+    }
+  }
+
+  /* ---------- Hero Studio Showcase Stage ---------- */
+  .hero-stage {
+    width: 100%;
+    max-width: 44rem;
+    padding: 0.75rem;
+    border: 1px solid var(--ls-line-strong);
+    border-radius: 26px;
+    background: color-mix(in srgb, var(--ls-card) 75%, var(--ls-paper-2));
+    box-shadow:
+      0 2px 6px var(--ls-shadow-sm),
+      0 32px 64px -32px var(--ls-shadow);
+  }
+
+  @media (min-width: 768px) {
+    .hero-stage {
+      padding: 1rem;
+    }
+  }
+
+  .hero-card {
+    overflow: hidden;
+    border: 1px solid var(--ls-line);
+    border-radius: 18px;
+    background: #fff;
+  }
+
+  .hero-card img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  /* ---------- Section heads ---------- */
+  .sec-head {
+    margin-bottom: 2rem;
+    text-align: center;
+  }
+
+  .eyebrow {
+    color: var(--ls-orange);
+    font-family: var(--font-google-sans-code), monospace;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+  }
+
+  .sec-head h2 {
+    margin-top: 0.35rem;
+    font-size: clamp(1.45rem, 4vw, 1.9rem);
+    font-weight: 700;
+    line-height: 1.38;
+    text-wrap: balance;
+  }
+
+  .sec-sub {
+    max-width: 38rem;
+    margin: 0.6rem auto 0;
+    color: var(--ls-ink-soft);
+    font-size: 0.98rem;
+    text-wrap: pretty;
+  }
+
+  /* ---------- Cards & grids ---------- */
+  .grid-3,
+  .grid-2 {
+    display: grid;
+    gap: 1.1rem;
+  }
+
+  @media (min-width: 768px) {
+    .grid-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .grid-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .card,
+  .col {
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem;
+    border: 1px solid var(--ls-line);
+    border-radius: 18px;
+    background: var(--ls-card);
+    box-shadow:
+      0 1px 2px var(--ls-shadow-sm),
+      0 10px 24px -20px var(--ls-shadow);
+    transition:
+      transform 200ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      box-shadow 200ms ease-out,
+      border-color 200ms ease-out;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .card:hover {
+      border-color: var(--ls-line-strong);
+      box-shadow:
+        0 2px 4px var(--ls-shadow-sm),
+        0 14px 28px -18px var(--ls-shadow);
+      transform: translateY(-2px);
+    }
+  }
+
+  .num {
+    color: var(--ls-green);
+    font-family: var(--font-google-sans-code), monospace;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+  }
+
+  .card h3,
+  .step h3 {
+    margin: 0.45rem 0 0.45rem;
+    font-size: 1.02rem;
+    font-weight: 700;
+    line-height: 1.48;
+    text-wrap: balance;
+  }
+
+  .card p,
+  .step p {
+    color: var(--ls-ink-soft);
+    font-size: 0.9rem;
+    line-height: 1.7;
+  }
+
+  .reward {
+    display: inline-block;
+    align-self: flex-start;
+    margin-top: auto;
+    padding: 0.2rem 0.65rem;
+    border-radius: 7px;
+    background: var(--ls-green-soft);
+    color: var(--ls-green);
+    font-size: 0.82rem;
+    font-weight: 600;
+  }
+
+  .card .reward,
+  .step .reward {
+    margin-top: 1rem;
+  }
+
+  .card > p + .reward {
+    margin-top: auto;
+    padding-top: 0.2rem;
+  }
+
+  .card > p:has(+ .reward) {
+    margin-bottom: 1rem;
+  }
+
+  /* ---------- Pain ---------- */
+  .pain {
+    border-left: 4px solid var(--ls-orange);
+  }
+
+  .pain h3 {
+    margin-top: 0;
+  }
+
+  .reframe {
+    position: relative;
+    max-width: 34rem;
+    margin: 2.25rem auto 0;
+    padding: 1.1rem 1.5rem;
+    border-block: 1px dashed var(--ls-line-strong);
+    font-size: clamp(1.2rem, 3.5vw, 1.45rem);
+    font-weight: 700;
+    text-align: center;
+  }
+
+  .reason {
+    border-top: 3px solid var(--ls-green);
+  }
+
+  /* ---------- Try it (Segmented Control) ---------- */
+  .tabs-wrap {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 1.25rem;
+  }
+
+  .tabs {
+    display: inline-flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.3rem;
+    padding: 0.3rem;
+    border: 1px solid var(--ls-line);
+    border-radius: 14px;
+    background: var(--ls-paper-2);
+  }
+
+  .tab {
+    padding: 0.45rem 1.05rem;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--ls-ink-soft);
+    font-size: 0.92rem;
+    font-weight: 500;
+    transition:
+      background-color 180ms ease-out,
+      color 180ms ease-out,
+      box-shadow 180ms ease-out,
+      transform 160ms ease-out;
+  }
+
+  .tab:active {
+    transform: scale(0.97);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .tab:hover {
+      color: var(--ls-ink);
+    }
+  }
+
+  .tab[aria-selected="true"] {
+    border-color: var(--ls-line);
+    background: var(--ls-card);
+    color: var(--ls-ink);
+    font-weight: 700;
+    box-shadow: 0 2px 8px -2px var(--ls-shadow-sm);
+  }
+
+  .try {
+    display: grid;
+    gap: 1.5rem;
+    padding: 1.5rem 1.25rem;
+  }
+
+  .try[hidden] {
+    display: none;
+  }
+
+  @media (min-width: 768px) {
+    .try {
+      padding: 1.75rem;
+    }
+  }
+
+  .try-shot {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-top: 0.9rem;
+    border: 1px solid var(--ls-line);
+    border-radius: 14px;
+    background: #fff;
+  }
+
+  .try-label {
+    color: var(--ls-ink-soft);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+  }
+
+  .try-highlight {
+    margin-top: 0.35rem;
+    color: var(--ls-ink);
+    font-size: 0.98rem;
+    font-weight: 600;
+    line-height: 1.65;
+  }
+
+  .try-note {
+    margin-top: 0.75rem;
+    color: var(--ls-ink-soft);
+    font-size: 0.8rem;
+    text-align: center;
+  }
+
+  /* ---------- Steps ---------- */
+  .steps {
+    display: grid;
+    gap: 1rem;
+  }
+
+  @media (min-width: 768px) {
+    .steps {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .step {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1rem;
+    padding: 1.5rem;
+    border: 1px solid var(--ls-line);
+    border-radius: 18px;
+    background: var(--ls-card);
+    box-shadow:
+      0 1px 2px var(--ls-shadow-sm),
+      0 10px 24px -20px var(--ls-shadow);
+  }
+
+  .step > div {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .step > div > p {
+    margin-bottom: 0.85rem;
+  }
+
+  .step h3 {
+    margin-top: 0.15rem;
+  }
+
+  .step-no {
+    display: grid;
+    place-items: center;
+    width: 2.4rem;
+    height: 2.4rem;
+    border-radius: 12px;
+    background: var(--ls-green-soft);
+    color: var(--ls-green);
+    font-family: var(--font-google-sans-code), monospace;
+    font-weight: 700;
+  }
+
+  .shot {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-top: 1rem;
+    border: 1px solid var(--ls-line);
+    border-radius: 12px;
+  }
+
+  /* ---------- Vs AI summary ---------- */
+  .vs-wrap {
+    overflow: hidden;
+    border: 1px solid var(--ls-line);
+    border-radius: 18px;
+    background: var(--ls-card);
+  }
+
+  .vs {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    text-align: left;
+  }
+
+  .vs th,
+  .vs td {
+    padding: 0.85rem 1rem;
+    vertical-align: top;
+  }
+
+  .vs thead th {
+    font-size: 0.95rem;
+    font-weight: 700;
+  }
+
+  .vs tbody tr + tr {
+    border-top: 1px solid var(--ls-line);
+  }
+
+  .vs tbody th {
+    width: 6.5rem;
+    color: var(--ls-ink-soft);
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+
+  .vs .vs-summary {
+    color: var(--ls-ink-soft);
+  }
+
+  .vs thead .vs-summary {
+    background: var(--ls-paper-2);
+  }
+
+  .vs td.vs-summary {
+    background: color-mix(in srgb, var(--ls-paper-2) 55%, transparent);
+  }
+
+  .vs .vs-liaoshu {
+    color: var(--ls-ink);
+    font-weight: 600;
+  }
+
+  .vs thead .vs-liaoshu {
+    background: var(--ls-green);
+    color: var(--ls-on-green);
+  }
+
+  .vs td.vs-liaoshu {
+    background: var(--ls-green-soft);
+  }
+
+  .vs-foot {
+    margin-top: 1rem;
+    color: var(--ls-ink-soft);
+    font-size: 0.9rem;
+    text-align: center;
+  }
+
+  @media (max-width: 639px) {
+    .vs thead tr,
+    .vs tbody tr {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .vs thead th:first-child {
+      display: none;
+    }
+
+    .vs tbody th {
+      grid-column: 1 / -1;
+      width: auto;
+      padding-bottom: 0.15rem;
+    }
+
+    .vs th,
+    .vs td {
+      padding: 0.65rem 0.8rem;
+      font-size: 0.88rem;
+    }
+
+    .vs tbody td {
+      padding-top: 0.5rem;
+    }
+  }
+
+  /* ---------- Marks (Price checklist) ---------- */
+  .marks {
+    display: grid;
+    gap: 0.55rem;
+    margin-top: 0.75rem;
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+
+  .marks li {
+    position: relative;
+    padding-left: 1.6rem;
+  }
+
+  .marks li::before {
+    position: absolute;
+    top: 0.12em;
+    left: 0;
+    display: grid;
+    place-items: center;
+    width: 1.15rem;
+    height: 1.15rem;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    font-weight: 700;
+  }
+
+  .marks-ok li::before {
+    content: "✓";
+    background: var(--ls-green);
+    color: var(--ls-on-green);
+  }
+
+  .marks-x li {
+    color: var(--ls-ink-soft);
+  }
+
+  .marks-x li::before {
+    content: "✕";
+    background: var(--ls-line-strong);
+    color: var(--ls-ink-soft);
+  }
+
+  /* ---------- Pricing ---------- */
+  .price-card {
+    max-width: 34rem;
+    margin-inline: auto;
+    padding: 2.25rem 1.75rem;
+    border: 1px solid var(--ls-line);
+    border-top: 5px solid var(--ls-orange);
+    border-radius: 24px;
+    background: var(--ls-card);
+    box-shadow:
+      0 2px 4px var(--ls-shadow-sm),
+      0 24px 48px -28px var(--ls-shadow);
+    text-align: center;
+  }
+
+  .price-logo {
+    display: block;
+    width: 56px;
+    height: 56px;
+    margin: 0 auto 0.65rem;
+    border: 1px solid var(--ls-line-strong);
+    border-radius: 15px;
+    object-fit: cover;
+    box-shadow: 0 8px 20px -8px var(--ls-shadow);
+  }
+
+  .price-title {
+    margin-bottom: 0.55rem;
+    font-size: 1.05rem;
+    font-weight: 700;
+  }
+
+  .tag {
+    display: inline-block;
+    padding: 0.15rem 0.7rem;
+    border-radius: 6px;
+    background: var(--ls-orange);
+    color: #fff;
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+
+  .price {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 0.2rem;
+    margin-top: 0.5rem;
+    color: var(--ls-orange);
+  }
+
+  .price .cur {
+    font-size: 1.6rem;
+  }
+
+  .price .amount {
+    font-size: 4.2rem;
+    font-weight: 700;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .price-sub {
+    font-weight: 600;
+  }
+
+  .price-sub2 {
+    margin-top: 0.2rem;
+    color: var(--ls-ink-soft);
+    font-size: 0.9rem;
+  }
+
+  .price-list {
+    margin-top: 1.5rem;
+    text-align: left;
+  }
+
+  @media (min-width: 640px) {
+    .price-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .price-guide {
+    margin-top: 0.9rem;
+    color: var(--ls-ink-soft);
+    font-size: 0.84rem;
+  }
+
+  .price-guide a {
+    color: var(--ls-green);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .note {
+    margin-top: 0.75rem;
+    color: var(--ls-ink-soft);
+    font-size: 0.78rem;
+  }
+
+  /* ---------- Install (Compact 3-col + screenshot) ---------- */
+  .install-grid {
+    display: grid;
+    gap: 1rem;
+  }
+
+  @media (min-width: 768px) {
+    .install-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .install-grid a {
+    color: var(--ls-orange);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .install-grid .card > p {
+    margin-bottom: 1rem;
+  }
+
+  .install-grid .install-cta {
+    width: 100%;
+    margin-top: auto;
+    padding: 0.58rem 0.9rem;
+    color: #fff;
+    font-size: 0.88rem;
+    text-decoration: none;
+  }
+
+  .install-grid .install-cta-soft {
+    border: 1px solid var(--ls-line-strong);
+    background: var(--ls-paper-2);
+    color: var(--ls-ink);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .install-grid .install-cta-soft:hover {
+      border-color: var(--ls-green);
+      background: var(--ls-green-soft);
+    }
+  }
+
+  .install-pill {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    margin-top: auto;
+    padding: 0.58rem 0.9rem;
+    border: 1px dashed var(--ls-line-strong);
+    border-radius: 12px;
+    background: var(--ls-paper-2);
+    color: var(--ls-ink);
+    font-size: 0.88rem;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  .install-grid code {
+    padding: 0.05rem 0.35rem;
+    border-radius: 6px;
+    background: var(--ls-paper-2);
+    font-size: 0.82em;
+    white-space: nowrap;
+  }
+
+  .install-shot {
+    margin-top: 1rem;
+    padding: 0.65rem;
+  }
+
+  .install-shot .shot {
+    margin-top: 0;
+    border: 0;
+  }
+
+  .shot-cap {
+    margin-top: 0.55rem;
+    color: var(--ls-ink-soft);
+    font-size: 0.8rem;
+    text-align: center;
+  }
+
+  img[data-zoomable] {
+    cursor: zoom-in;
+  }
+
+  /* ---------- FAQ ---------- */
+  .faq {
+    display: grid;
+    gap: 0.75rem;
+    max-width: 42rem;
+    margin-inline: auto;
+  }
+
+  .faq details {
+    padding: 1.05rem 1.25rem;
+    border: 1px solid var(--ls-line);
+    border-radius: 16px;
+    background: var(--ls-card);
+    transition: border-color 180ms ease-out;
+  }
+
+  .faq details[open] {
+    border-color: var(--ls-green);
+    box-shadow: 0 8px 20px -16px var(--ls-shadow);
+  }
+
+  .faq summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    font-weight: 600;
+    list-style: none;
+    cursor: pointer;
+  }
+
+  .faq summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq summary::after {
+    content: "+";
+    flex-shrink: 0;
+    color: var(--ls-green);
+    font-size: 1.3rem;
+    line-height: 1;
+    transition: transform 200ms ease-out;
+  }
+
+  .faq details[open] summary::after {
+    transform: rotate(45deg);
+  }
+
+  .faq details p {
+    margin-top: 0.5rem;
+    color: var(--ls-ink-soft);
+    font-size: 0.95rem;
+    line-height: 1.8;
+  }
+
+  /* ---------- Author ---------- */
+  .author {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    padding: 1.75rem 1.5rem;
+  }
+
+  @media (min-width: 640px) {
+    .author {
+      flex-direction: row;
+      align-items: flex-start;
+    }
+  }
+
+  .author img {
+    flex-shrink: 0;
+    width: 72px;
+    height: 72px;
+    border-radius: 999px;
+    object-fit: cover;
+  }
+
+  .author h2 {
+    font-size: 1.15rem;
+    font-weight: 700;
+  }
+
+  .author p {
+    margin-top: 0.35rem;
+    color: var(--ls-ink-soft);
+    font-size: 0.95rem;
+    line-height: 1.8;
+  }
+
+  .author a {
+    display: inline-block;
+    margin-top: 0.6rem;
+    color: var(--ls-orange);
+    font-weight: 600;
+  }
+
+  /* ---------- Final: investment ---------- */
+  .final {
+    padding: 2.75rem 1.5rem;
+    background-image: radial-gradient(var(--ls-dot) 1px, transparent 1px);
+    background-size: 18px 18px;
+    text-align: center;
+  }
+
+  .final h2 {
+    font-size: clamp(1.5rem, 4vw, 1.9rem);
+    font-weight: 700;
+  }
+
+  .final > p {
+    margin-top: 0.5rem;
+    color: var(--ls-ink-soft);
+  }
+
+  .invest {
+    display: grid;
+    gap: 0.75rem;
+    max-width: 26rem;
+    margin: 1.5rem auto;
+  }
+
+  .invest input {
+    width: 100%;
+    padding: 0.7rem 1rem;
+    border: 1px solid var(--ls-line-strong);
+    border-radius: 12px;
+    background: var(--ls-card);
+    color: var(--ls-ink);
+    font-size: 1rem;
+  }
+
+  .invest input::placeholder {
+    color: var(--ls-ink-soft);
+    opacity: 0.7;
+  }
+
+  .invest input:focus-visible {
+    border-color: var(--ls-green);
+    outline: 2px solid var(--ls-green-soft);
+    outline-offset: 0;
+  }
+
+  .prompt {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.6rem 0.6rem 0.6rem 1rem;
+    border: 1px dashed var(--ls-line-strong);
+    border-radius: 12px;
+    background: var(--ls-paper-2);
+    font-weight: 600;
+    text-align: left;
+    word-break: break-all;
+  }
+
+  .copy {
+    flex-shrink: 0;
+    min-width: 4.5rem;
+    padding: 0.3rem 0.8rem;
+    border-radius: 8px;
+    background: var(--ls-ink);
+    color: var(--ls-paper);
+    font-size: 0.82rem;
+    transition: transform 160ms ease-out;
+  }
+
+  .copy:active {
+    transform: scale(0.96);
+  }
+
+  .final-note {
+    margin-top: 0.9rem !important;
+    font-size: 0.8rem;
+  }
+
+  /* ---------- Sticky CTA ---------- */
+  .sticky-cta {
+    position: fixed;
+    bottom: max(1rem, env(safe-area-inset-bottom));
+    left: 50%;
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    width: max-content;
+    max-width: calc(100% - 1.5rem);
+    padding: 0.45rem 0.45rem 0.45rem 0.55rem;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--ls-ink) 90%, transparent);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    color: var(--ls-paper);
+    box-shadow: 0 14px 36px -10px var(--ls-shadow);
+    font-size: 0.86rem;
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, 160%);
+    transition:
+      transform 320ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      opacity 200ms ease-out;
+  }
+
+  .sticky-cta.is-visible {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translate(-50%, 0);
+  }
+
+  .sticky-logo {
+    flex-shrink: 0;
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+    object-fit: cover;
+  }
+
+  .sticky-cta a {
+    padding: 0.4rem 0.95rem;
+    border-radius: 999px;
+    background: var(--ls-orange);
+    color: #fff;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  @media (max-width: 480px) {
+    .sticky-cta {
+      gap: 0.45rem;
+      padding: 0.35rem 0.35rem 0.35rem 0.45rem;
+      font-size: 0.76rem;
+    }
+
+    .sticky-logo {
+      width: 22px;
+      height: 22px;
+    }
+
+    .sticky-cta a {
+      padding: 0.32rem 0.7rem;
+      font-size: 0.76rem;
+    }
+  }
+
+  /* ---------- Lightbox ---------- */
+  .lightbox {
+    max-width: min(94vw, 68rem);
+    max-height: 90vh;
+    margin: auto;
+    padding: 0;
+    border: 0;
+    border-radius: 16px;
+    background: transparent;
+    overflow: visible;
+  }
+
+  .lightbox::backdrop {
+    background: rgba(15, 20, 18, 0.78);
+    backdrop-filter: blur(6px);
+  }
+
+  .lightbox img {
+    display: block;
+    max-width: min(94vw, 68rem);
+    max-height: 86vh;
+    width: auto;
+    height: auto;
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    cursor: zoom-out;
+  }
+
+  .lightbox-close {
+    position: fixed;
+    top: 1rem;
+    right: 1rem;
+    display: grid;
+    place-items: center;
+    width: 2.4rem;
+    height: 2.4rem;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 999px;
+    background: rgba(20, 24, 22, 0.82);
+    color: #fff;
+    font-size: 1rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .btn,
+    .tab,
+    .sticky-cta {
+      transition: none;
+    }
+  }
+</style>

@@ -56,7 +56,7 @@ featured: false
 
 电脑端安装好 WorkBuddy 后，点击下方链接，按提示唤起 WorkBuddy 客户端即可获取：
 
-[在 WorkBuddy 中打开「聊书-轻松读懂一本书」](https://www.workbuddy.cn/share/asset?extra_from=&resource_type=link&shareCode=cs261126AYaX0Rafybcr6oDFQ9bFqI&share_way=link&sig=NzYl1LXxfgelJmTE)
+[在 WorkBuddy 中打开「聊书-轻松读懂一本书」](https://www.workbuddy.cn/share/asset?shareCode=16ZNyXLkWahWYrCAXumB8S&sig=SErI7BD4WCjTK7uA)
 
 ### 开始你的第一本书
 
@@ -65,3 +65,5 @@ featured: false
 > 带我读《你想读的书名》
 
 剩下的，就像跟一位耐心的朋友聊天一样，跟着它的节奏聊就行，随时可以打断、追问或跳过。
+
+想了解更多细节，可以看看[「聊书」产品介绍页](/products/liaoshu/)。

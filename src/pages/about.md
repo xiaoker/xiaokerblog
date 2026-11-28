@@ -9,8 +9,8 @@ title: "关于我"
 我在这里记录对投资、科技、成长等方向的思考，写作是我检验自己有没有真正想清楚一件事的方式。
 ## 我建造什么
 
-- **[聊书-轻松读懂一本书](/products/liaoshu/)**：一个像聊天一样，把一本书学到手的技能。
-- **[Mac NAS Guardian](/posts/mac-nas-guardian/)**：飞牛 NAS 的 MacBook 温度和风扇守护程序。
+- **<a href="/products/liaoshu/" target="_blank" rel="noopener noreferrer">聊书-轻松读懂一本书</a>**：一个像聊天一样，把一本书学到手的技能。
+- **<a href="/posts/mac-nas-guardian/" target="_blank" rel="noopener noreferrer">Mac NAS Guardian</a>**：飞牛 NAS 的 MacBook 温度和风扇守护程序。
 
 ## 我关注什么
 

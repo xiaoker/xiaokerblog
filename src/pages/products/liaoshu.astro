@@ -385,45 +385,47 @@ const faqs = [
         </p>
       </section>
 
-      <!-- 提示：价格 + 稀缺 -->
+      <!-- 提示：全宽上下流式价格卡 -->
       <section id="get" aria-labelledby="ls-price">
         <div class="price-card">
-          <img
-            class="price-logo"
-            src="/images/products/liaoshu/logo.jpg"
-            alt="聊书-轻松读懂一本书 图标"
-            width="56"
-            height="56"
-            loading="lazy"
-            decoding="async"
-          />
-          <p class="price-title">{SKILL_NAME}</p>
-          <span class="tag">限时早鸟价</span>
-          <h2 id="ls-price" class="sr-only">价格</h2>
-          <p class="price">
-            <span class="cur">¥</span><span class="amount">39</span>
-          </p>
-          <p class="price-sub">不到一本纸质书的价格 · 终身买断</p>
-          <p class="price-sub2">一次获取 · 陪你读透书单里每一本书</p>
-          <ul class="marks marks-ok price-list">
-            {priceFeatures.map(t => <li>{t}</li>)}
-          </ul>
-          <a
-            class="btn btn-accent btn-block"
-            href={WORKBUDDY_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            前往 WorkBuddy 获取
-            <span aria-hidden="true">→</span>
-          </a>
-          <p class="price-guide">
-            还没装 WorkBuddy？<a href="#how">查看三步安装指引 ↓</a>
-          </p>
-          <p class="note">
-            适合商业、投资、心理、社科等非虚构书籍 · 价格以 WorkBuddy
-            页面实际显示为准
-          </p>
+          <div class="price-inner">
+            <img
+              class="price-logo"
+              src="/images/products/liaoshu/logo.jpg"
+              alt="聊书-轻松读懂一本书 图标"
+              width="56"
+              height="56"
+              loading="lazy"
+              decoding="async"
+            />
+            <p class="price-title">{SKILL_NAME}</p>
+            <span class="tag">限时早鸟价</span>
+            <h2 id="ls-price" class="sr-only">价格</h2>
+            <p class="price">
+              <span class="cur">¥</span><span class="amount">39</span>
+            </p>
+            <p class="price-sub">不到一本纸质书的价格 · 终身买断</p>
+            <p class="price-sub2">一次获取 · 陪你读透书单里每一本书</p>
+            <ul class="marks marks-ok price-list">
+              {priceFeatures.map(t => <li>{t}</li>)}
+            </ul>
+            <a
+              class="btn btn-accent price-btn"
+              href={WORKBUDDY_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              前往 WorkBuddy 获取
+              <span aria-hidden="true">→</span>
+            </a>
+            <p class="price-guide">
+              还没装 WorkBuddy？<a href="#how">查看三步安装指引 ↓</a>
+            </p>
+            <p class="note">
+              适合商业、投资、心理、社科等非虚构书籍 · 价格以 WorkBuddy
+              页面实际显示为准
+            </p>
+          </div>
         </div>
       </section>
 
@@ -1451,26 +1453,40 @@ const faqs = [
     color: var(--ls-ink-soft);
   }
 
-  /* ---------- Pricing ---------- */
+  /* ---------- Pricing (Full-width Vertical Flow) ---------- */
   .price-card {
-    max-width: 34rem;
-    margin-inline: auto;
-    padding: 2.25rem 1.75rem;
+    padding: 2.5rem 1.5rem;
     border: 1px solid var(--ls-line);
     border-top: 5px solid var(--ls-orange);
     border-radius: 24px;
     background: var(--ls-card);
+    background-image: radial-gradient(
+      ellipse 65% 45% at 50% 0%,
+      color-mix(in srgb, var(--ls-orange-soft) 28%, transparent),
+      transparent 70%
+    );
     box-shadow:
       0 2px 4px var(--ls-shadow-sm),
       0 24px 48px -28px var(--ls-shadow);
     text-align: center;
   }
 
+  @media (min-width: 768px) {
+    .price-card {
+      padding: 3.25rem 3rem;
+    }
+  }
+
+  .price-inner {
+    max-width: 38rem;
+    margin-inline: auto;
+  }
+
   .price-logo {
     display: block;
     width: 56px;
     height: 56px;
-    margin: 0 auto 0.65rem;
+    margin: 0 auto 0.7rem;
     border: 1px solid var(--ls-line-strong);
     border-radius: 15px;
     object-fit: cover;
@@ -1478,18 +1494,18 @@ const faqs = [
   }
 
   .price-title {
-    margin-bottom: 0.55rem;
-    font-size: 1.05rem;
+    margin-bottom: 0.5rem;
+    font-size: 1.15rem;
     font-weight: 700;
   }
 
   .tag {
     display: inline-block;
-    padding: 0.15rem 0.7rem;
-    border-radius: 6px;
+    padding: 0.18rem 0.75rem;
+    border-radius: 999px;
     background: var(--ls-orange);
     color: #fff;
-    font-size: 0.8rem;
+    font-size: 0.78rem;
     font-weight: 600;
   }
 
@@ -1498,44 +1514,61 @@ const faqs = [
     align-items: baseline;
     justify-content: center;
     gap: 0.2rem;
-    margin-top: 0.5rem;
+    margin-top: 0.6rem;
     color: var(--ls-orange);
   }
 
   .price .cur {
-    font-size: 1.6rem;
+    font-size: 1.7rem;
+    font-weight: 600;
   }
 
   .price .amount {
-    font-size: 4.2rem;
-    font-weight: 700;
-    line-height: 1.1;
+    font-size: 4.5rem;
+    font-weight: 800;
+    line-height: 1.05;
     font-variant-numeric: tabular-nums;
   }
 
   .price-sub {
+    margin-top: 0.35rem;
+    color: var(--ls-ink);
+    font-size: 1rem;
     font-weight: 600;
   }
 
   .price-sub2 {
-    margin-top: 0.2rem;
+    margin-top: 0.25rem;
     color: var(--ls-ink-soft);
-    font-size: 0.9rem;
+    font-size: 0.92rem;
   }
 
   .price-list {
-    margin-top: 1.5rem;
+    margin-top: 1.75rem;
+    padding: 1.25rem 1.5rem;
+    border: 1px solid var(--ls-line);
+    border-radius: 16px;
+    background: var(--ls-paper);
     text-align: left;
   }
 
   @media (min-width: 640px) {
     .price-list {
       grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.7rem 1.5rem;
     }
   }
 
+  .price-btn {
+    width: 100%;
+    max-width: 24rem;
+    margin-top: 1.75rem;
+    padding-block: 0.88rem;
+    font-size: 1.02rem;
+  }
+
   .price-guide {
-    margin-top: 0.9rem;
+    margin-top: 0.95rem;
     color: var(--ls-ink-soft);
     font-size: 0.84rem;
   }

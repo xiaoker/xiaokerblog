@@ -157,15 +157,88 @@ const faqs = [
     a: "一次获取后可以无限次使用，书单里的每一本都能聊（以 WorkBuddy 页面说明为准）。",
   },
 ];
+const PAGE_URL = new URL("/products/liaoshu/", SITE.website).href;
+const COVER_URL = new URL("/images/products/liaoshu/cover.jpg", SITE.website)
+  .href;
+
+const seoTitle = `聊书 - AI 读书与深度拆书技能（腾讯 WorkBuddy）| ${SITE.title}`;
+const seoDesc =
+  "「聊书-轻松读懂一本书」是基于认知科学的 1 对 1 AI 阅读导师，已上架腾讯 WorkBuddy。发一句书名，最快 15 分钟画出全书认知地图，互动自测内化成思维模型，早鸟价 ¥39 终身买断。";
+
+const structuredData = [
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name: SKILL_NAME,
+    alternateName: "聊书",
+    description: seoDesc,
+    url: PAGE_URL,
+    image: COVER_URL,
+    applicationCategory: "EducationalApplication",
+    operatingSystem: "Windows, macOS (腾讯 WorkBuddy)",
+    inLanguage: "zh-CN",
+    author: {
+      "@type": "Person",
+      name: SITE.author,
+      url: SITE.website,
+    },
+    offers: {
+      "@type": "Offer",
+      price: "39",
+      priceCurrency: "CNY",
+      availability: "https://schema.org/InStock",
+      url: WORKBUDDY_URL,
+    },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map(f => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: f.a,
+      },
+    })),
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: SITE.title,
+        item: SITE.website,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: SKILL_NAME,
+        item: PAGE_URL,
+      },
+    ],
+  },
+];
 ---
 
 <Layout
-  title={`聊书 - 轻松读懂一本书 | ${SITE.title}`}
-  description="AI 时代，新学习方法。发一句「带我读《书名》」，像聊天一样把一本书学到手，最快 15 分钟抓住全书框架。已上架腾讯 WorkBuddy。"
+  title={seoTitle}
+  description={seoDesc}
   ogImage="/images/products/liaoshu/cover.jpg"
+  canonicalURL={PAGE_URL}
+  structuredData={structuredData}
 >
+  <Fragment slot="head">
+    <meta
+      name="keywords"
+      content="聊书,AI读书,AI拆书,AI阅读导师,WorkBuddy技能,腾讯WorkBuddy,读书方法,认知地图,思维模型,啸傲"
+    />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+  </Fragment>
   <Header />
-  <main id="main-content" class="ls-layout">
+  <main id="main-content" class="ls-layout" data-pagefind-body>
     <div class="ls">
       <!-- ① 触发：居中编辑风首屏 + 真实技能画框 -->
       <section class="hero panel" aria-labelledby="ls-title">
@@ -216,6 +289,7 @@ const faqs = [
               width="1024"
               height="440"
               decoding="async"
+              fetchpriority="high"
             />
           </figure>
         </div>

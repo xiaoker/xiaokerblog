@@ -1,0 +1,534 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Footer from "@/components/Footer.astro";
+import { SITE } from "@/config";
+
+interface ProductLink {
+  label: string;
+  href: string;
+  external?: boolean;
+}
+
+interface Product {
+  slug: string;
+  name: string;
+  category: string;
+  status: string;
+  tagline: string;
+  description: string;
+  image: string;
+  imageAlt: string;
+  imageFit?: "cover" | "contain";
+  logo?: string;
+  highlights: string[];
+  primary: ProductLink;
+  secondary?: ProductLink;
+}
+
+/* 以后新增产品，只需在这里追加一项即可自动渲染 */
+const products: Product[] = [
+  {
+    slug: "liaoshu",
+    name: "聊书 - 轻松读懂一本书",
+    category: "AI 技能 · WorkBuddy",
+    status: "早鸟价 ¥39 · 终身买断",
+    tagline: "AI 时代，像聊天一样把一本书学到手。",
+    description:
+      "基于认知科学的 1 对 1 AI 阅读导师，已上架腾讯 WorkBuddy。发一句「带我读《书名》」，最快 15 分钟画出全书认知地图，边聊边自测，把书内化成随手能用的思维模型。",
+    image: "/images/products/liaoshu/cover.jpg",
+    imageAlt: "聊书-轻松读懂一本书 封面图",
+    imageFit: "cover",
+    logo: "/images/products/liaoshu/logo.jpg",
+    highlights: ["全书寻宝地图", "互动自测不遗忘", "三步实战迁移"],
+    primary: {
+      label: "查看产品详情",
+      href: "/products/liaoshu/",
+    },
+    secondary: {
+      label: "背后的故事",
+      href: "/posts/chat-100-books-with-ai/",
+    },
+  },
+  {
+    slug: "mac-nas-guardian",
+    name: "Mac NAS Guardian",
+    category: "开源工具 · NAS",
+    status: "开源免费 · Python",
+    tagline: "飞牛 OS 上的 MacBook 温度与风扇守护程序。",
+    description:
+      "专为旧款 Intel MacBook 刷飞牛 NAS 打造：自动按温度曲线接管风扇转速、开机关闭键盘背光与控制台息屏，并提供轻量本地 Web 管理界面实时监控与调速。",
+    image: "/images/mac-nas-guardian-ui.png",
+    imageAlt: "Mac NAS Guardian 本地 Web 管理界面截图",
+    imageFit: "cover",
+    highlights: ["自定义温控曲线", "背光与息屏管理", "Web 实时监控"],
+    primary: {
+      label: "查看项目介绍",
+      href: "/posts/mac-nas-guardian/",
+    },
+    secondary: {
+      label: "GitHub 源码",
+      href: "https://github.com/xiaoker/mac-nas-guardian",
+      external: true,
+    },
+  },
+];
+
+const PAGE_URL = new URL("/products/", SITE.website).href;
+const seoTitle = `产品 | ${SITE.title}`;
+const seoDesc =
+  "啸傲亲手打造的 AI 技能与实用开源工具合集，包括「聊书-轻松读懂一本书」与 Mac NAS Guardian。";
+
+const structuredData = [
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: "产品",
+    description: seoDesc,
+    url: PAGE_URL,
+    inLanguage: "zh-CN",
+    mainEntity: {
+      "@type": "ItemList",
+      itemListElement: products.map((p, idx) => ({
+        "@type": "ListItem",
+        position: idx + 1,
+        name: p.name,
+        description: p.description,
+        url: new URL(p.primary.href, SITE.website).href,
+      })),
+    },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: SITE.title,
+        item: SITE.website,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "产品",
+        item: PAGE_URL,
+      },
+    ],
+  },
+];
+---
+
+<Layout
+  title={seoTitle}
+  description={seoDesc}
+  canonicalURL={PAGE_URL}
+  structuredData={structuredData}
+>
+  <Header />
+  <main id="main-content" class="products-layout" data-pagefind-body>
+    <div class="ph">
+      <header class="ph-head">
+        <p class="ph-eyebrow">BUILT BY XIAOKER</p>
+        <h1>我建造的产品</h1>
+        <p class="ph-desc">
+          解决自己真实痛点时顺手做出来的小工具与 AI
+          技能。如果恰好也帮到你，欢迎试试看。
+        </p>
+      </header>
+
+      <div class="ph-list">
+        {
+          products.map(p => (
+            <article class="p-card">
+              <a
+                class="p-media"
+                href={p.primary.href}
+                target={p.primary.external ? "_blank" : undefined}
+                rel={p.primary.external ? "noopener noreferrer" : undefined}
+                aria-label={p.name}
+              >
+                <img
+                  src={p.image}
+                  alt={p.imageAlt}
+                  class:list={[
+                    "p-img",
+                    p.imageFit === "contain" && "p-img-contain",
+                  ]}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+
+              <div class="p-body">
+                <div class="p-meta">
+                  <span class="p-cat">{p.category}</span>
+                  <span class="p-status">{p.status}</span>
+                </div>
+
+                <div class="p-title-row">
+                  {p.logo && (
+                    <img
+                      class="p-logo"
+                      src={p.logo}
+                      alt=""
+                      width="32"
+                      height="32"
+                      aria-hidden="true"
+                    />
+                  )}
+                  <h2>
+                    <a
+                      href={p.primary.href}
+                      target={p.primary.external ? "_blank" : undefined}
+                      rel={
+                        p.primary.external ? "noopener noreferrer" : undefined
+                      }
+                    >
+                      {p.name}
+                    </a>
+                  </h2>
+                </div>
+
+                <p class="p-tagline">{p.tagline}</p>
+                <p class="p-desc">{p.description}</p>
+
+                <ul class="p-tags" aria-label="核心特性">
+                  {p.highlights.map(item => (
+                    <li>{item}</li>
+                  ))}
+                </ul>
+
+                <div class="p-actions">
+                  <a
+                    class="p-btn p-btn-primary"
+                    href={p.primary.href}
+                    target={p.primary.external ? "_blank" : undefined}
+                    rel={p.primary.external ? "noopener noreferrer" : undefined}
+                  >
+                    {p.primary.label}
+                    <span aria-hidden="true">→</span>
+                  </a>
+                  {p.secondary && (
+                    <a
+                      class="p-btn p-btn-ghost"
+                      href={p.secondary.href}
+                      target={p.secondary.external ? "_blank" : undefined}
+                      rel={
+                        p.secondary.external ? "noopener noreferrer" : undefined
+                      }
+                    >
+                      {p.secondary.label}
+                      {p.secondary.external && (
+                        <span aria-hidden="true">↗</span>
+                      )}
+                    </a>
+                  )}
+                </div>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+
+      <p class="ph-foot">
+        更多新想法正在打磨中，欢迎订阅 <a href="/rss.xml">RSS</a> 或关注博客动态。
+      </p>
+    </div>
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  .products-layout {
+    width: 100%;
+    max-width: 60rem;
+    margin-inline: auto;
+    padding-inline: 1rem;
+  }
+
+  .ph {
+    --ph-surface: #fffdf9;
+    --ph-surface-2: #f5f3ed;
+    --ph-ink: var(--foreground);
+    --ph-soft: color-mix(in srgb, var(--foreground) 68%, transparent);
+    --ph-line: var(--border);
+    --ph-brand: #c95f2a;
+    --ph-green: #4f6f5b;
+    --ph-green-soft: rgba(79, 111, 91, 0.12);
+    --ph-shadow: rgba(24, 30, 28, 0.12);
+
+    padding-block: 2.5rem 4.5rem;
+  }
+
+  :global(html[data-theme="dark"]) .ph {
+    --ph-surface: #272f42;
+    --ph-surface-2: #2d364c;
+    --ph-brand: #f08a4b;
+    --ph-green: #8fb59c;
+    --ph-green-soft: rgba(143, 181, 156, 0.16);
+    --ph-shadow: rgba(0, 0, 0, 0.42);
+  }
+
+  .ph-head {
+    max-width: 40rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .ph-eyebrow {
+    color: var(--ph-brand);
+    font-family: var(--font-google-sans-code), monospace;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+  }
+
+  .ph-head h1 {
+    margin-top: 0.35rem;
+    font-size: clamp(1.8rem, 4.5vw, 2.35rem);
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  .ph-desc {
+    margin-top: 0.65rem;
+    color: var(--ph-soft);
+    font-size: 1rem;
+    line-height: 1.75;
+  }
+
+  .ph-list {
+    display: grid;
+    gap: 1.75rem;
+  }
+
+  .p-card {
+    display: grid;
+    overflow: hidden;
+    border: 1px solid var(--ph-line);
+    border-radius: 22px;
+    background: var(--ph-surface);
+    box-shadow: 0 10px 30px -22px var(--ph-shadow);
+    transition:
+      transform 200ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      box-shadow 200ms ease-out,
+      border-color 200ms ease-out;
+  }
+
+  @media (min-width: 768px) {
+    .p-card {
+      grid-template-columns: 1fr 1.25fr;
+      align-items: stretch;
+    }
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .p-card:hover {
+      border-color: color-mix(in srgb, var(--ph-brand) 45%, var(--ph-line));
+      box-shadow: 0 20px 42px -24px var(--ph-shadow);
+      transform: translateY(-2px);
+    }
+  }
+
+  .p-media {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: var(--ph-surface-2);
+    border-bottom: 1px solid var(--ph-line);
+  }
+
+  @media (min-width: 768px) {
+    .p-media {
+      border-right: 1px solid var(--ph-line);
+      border-bottom: 0;
+    }
+  }
+
+  .p-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 210px;
+    max-height: 300px;
+    object-fit: cover;
+    transition: transform 320ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .p-img-contain {
+    object-fit: contain;
+    padding: 1rem;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .p-card:hover .p-img {
+      transform: scale(1.025);
+    }
+  }
+
+  .p-body {
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem;
+  }
+
+  @media (min-width: 768px) {
+    .p-body {
+      padding: 1.85rem 2rem;
+    }
+  }
+
+  .p-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    font-size: 0.78rem;
+  }
+
+  .p-cat {
+    padding: 0.15rem 0.6rem;
+    border-radius: 999px;
+    background: var(--ph-green-soft);
+    color: var(--ph-green);
+    font-weight: 600;
+  }
+
+  .p-status {
+    color: var(--ph-brand);
+    font-weight: 600;
+  }
+
+  .p-title-row {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-top: 0.85rem;
+  }
+
+  .p-logo {
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+    object-fit: cover;
+  }
+
+  .p-title-row h2 {
+    font-size: 1.32rem;
+    font-weight: 700;
+    line-height: 1.35;
+  }
+
+  .p-title-row h2 a {
+    color: var(--ph-ink);
+    text-decoration: none;
+  }
+
+  .p-title-row h2 a:hover {
+    color: var(--ph-brand);
+  }
+
+  .p-tagline {
+    margin-top: 0.45rem;
+    color: var(--ph-ink);
+    font-size: 0.96rem;
+    font-weight: 600;
+    line-height: 1.55;
+  }
+
+  .p-desc {
+    margin-top: 0.45rem;
+    color: var(--ph-soft);
+    font-size: 0.9rem;
+    line-height: 1.72;
+  }
+
+  .p-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-top: 1rem;
+  }
+
+  .p-tags li {
+    padding: 0.15rem 0.6rem;
+    border: 1px solid var(--ph-line);
+    border-radius: 8px;
+    background: var(--ph-surface-2);
+    color: var(--ph-soft);
+    font-size: 0.78rem;
+  }
+
+  .p-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin-top: auto;
+    padding-top: 1.35rem;
+  }
+
+  .p-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.55rem 1.15rem;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    line-height: 1.4;
+    text-decoration: none;
+    transition:
+      transform 150ms ease-out,
+      background-color 180ms ease-out,
+      border-color 180ms ease-out;
+  }
+
+  .p-btn:active {
+    transform: scale(0.97);
+  }
+
+  .p-btn-primary {
+    background: var(--ph-brand);
+    color: #fff;
+  }
+
+  .p-btn-ghost {
+    border: 1px solid var(--ph-line);
+    background: transparent;
+    color: var(--ph-ink);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .p-btn-primary:hover {
+      filter: brightness(1.05);
+    }
+    .p-btn-ghost:hover {
+      border-color: var(--ph-brand);
+      color: var(--ph-brand);
+    }
+  }
+
+  .ph-foot {
+    margin-top: 2.75rem;
+    color: var(--ph-soft);
+    font-size: 0.9rem;
+    text-align: center;
+  }
+
+  .ph-foot a {
+    color: var(--ph-brand);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .p-card,
+    .p-img,
+    .p-btn {
+      transition: none;
+    }
+  }
+</style>

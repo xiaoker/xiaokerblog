@@ -331,24 +331,26 @@ const structuredData = [
           <p class="eyebrow">SOUND FAMILIAR?</p>
           <h2 id="ls-pain">你是不是也有类似的情况？</h2>
         </header>
-        <ul class="pain-list">
-          {
-            pains.map(p => (
-              <li class="pain-row">
-                <span class="pain-mark" aria-hidden="true">
-                  ×
-                </span>
-                <div class="pain-body">
-                  <h3>{p.title}</h3>
-                  <p>{p.body}</p>
-                </div>
-              </li>
-            ))
-          }
-        </ul>
-        <p class="reframe">
-          不是你不够自律，<mark>是方法该换了。</mark>
-        </p>
+        <div class="pain-panel">
+          <ul class="pain-list">
+            {
+              pains.map(p => (
+                <li class="pain-row">
+                  <span class="pain-mark" aria-hidden="true">
+                    ×
+                  </span>
+                  <div class="pain-body">
+                    <h3>{p.title}</h3>
+                    <p>{p.body}</p>
+                  </div>
+                </li>
+              ))
+            }
+          </ul>
+          <p class="reframe">
+            不是你不够自律，<mark>是方法该换了</mark>。
+          </p>
+        </div>
       </section>
 
       <!-- 承接：为什么用「聊书」 -->
@@ -1353,8 +1355,8 @@ const structuredData = [
     margin-bottom: 1rem;
   }
 
-  /* ---------- Pain (Compact Editorial Quote List) ---------- */
-  .pain-list {
+  /* ---------- Pain (Compact Editorial Quote Panel) ---------- */
+  .pain-panel {
     max-width: 44rem;
     margin-inline: auto;
     overflow: hidden;
@@ -1408,14 +1410,17 @@ const structuredData = [
   }
 
   .reframe {
-    position: relative;
-    max-width: 34rem;
-    margin: 2rem auto 0;
-    padding: 1.1rem 1.5rem;
-    border-block: 1px dashed var(--ls-line-strong);
-    font-size: clamp(1.2rem, 3.5vw, 1.45rem);
+    padding: 1.15rem 1.4rem;
+    border-top: 1px solid var(--ls-line);
+    background: var(--ls-paper-2);
+    font-size: clamp(1.08rem, 2.8vw, 1.28rem);
     font-weight: 700;
+    line-height: 1.5;
     text-align: center;
+  }
+
+  .reframe mark {
+    margin-left: -0.22em;
   }
 
   /* ---------- Try it (Segmented Control) ---------- */

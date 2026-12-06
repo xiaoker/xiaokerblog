@@ -137,6 +137,10 @@ const priceFeatures = [
 
 const faqs = [
   {
+    q: "聊书是什么？",
+    a: "聊书是一个 AI 智能体技能，安装之后可以像聊天一样，带你轻松读懂一本书。该技能已经上架腾讯 WorkBuddy 技能市场，更多的市场随后更新中。",
+  },
+  {
     q: "需要准备什么才能用？",
     a: "在电脑上安装腾讯 WorkBuddy 客户端，从技能市场获取「聊书」即可，不需要任何配置。",
   },
@@ -240,7 +244,7 @@ const structuredData = [
   <Header />
   <main id="main-content" class="ls-layout" data-pagefind-body>
     <div class="ls">
-      <!-- ① 触发：居中编辑风首屏 + 真实技能画框 -->
+      <!-- ① 触发：左文右图暖纸感首屏（先是什么 → 再是价值 + 真实对话实拍） -->
       <section class="hero panel" aria-labelledby="ls-title">
         <div class="hero-copy">
           <div class="brand-pill">
@@ -248,25 +252,26 @@ const structuredData = [
               class="brand-logo"
               src="/images/products/liaoshu/logo.jpg"
               alt="聊书-轻松读懂一本书 图标"
-              width="28"
-              height="28"
+              width="24"
+              height="24"
               decoding="async"
             />
             <strong class="brand-name">{SKILL_NAME}</strong>
             <span class="brand-sep" aria-hidden="true">·</span>
-            <span class="brand-tag">已上架 WorkBuddy</span>
+            <span class="brand-tag">已上架腾讯 WorkBuddy 的 AI 读书技能</span>
           </div>
           <h1 id="ls-title">
-            <span class="h1-line">AI 时代，全新读书方法</span>
-            <span class="h1-line">像聊天一样，把一本书<mark>学到手</mark></span>
+            <span class="h1-line">像聊天一样</span>
+            <span class="h1-line">把一本书<mark>轻松学会</mark></span>
           </h1>
           <p class="lead">
-            发一句「带我读《书名》」，你的 1 对 1 AI 阅读导师陪你边聊边练。
+            安装「聊书」技能，发一句「带我读《书名》」，聊书会像一个阅读导师陪你边聊边练，结合你的问题来学习一本书。
           </p>
           <ul class="hero-points" aria-label="核心卖点">
             <li>最快 15 分钟抓住全书框架</li>
             <li>1 对 1 互动自测不遗忘</li>
             <li>内化成随手能用的思维模型</li>
+            <li>零基础，发一句书名即用</li>
           </ul>
           <div class="cta-row">
             <a class="btn btn-accent" href="#get">
@@ -282,15 +287,40 @@ const structuredData = [
         </div>
 
         <div class="hero-stage">
-          <figure class="hero-card">
+          <figure class="hero-window">
+            <div class="hero-win-bar">
+              <span class="try-dots" aria-hidden="true">
+                <>
+                  <i></i>
+                  <i></i>
+                  <i></i>
+                </>
+              </span>
+              <span class="hero-win-title">WorkBuddy · 聊书 — 真实对话实拍</span
+              >
+              <button
+                type="button"
+                class="try-zoom-btn"
+                data-zoom-src="/images/products/liaoshu/hero-chat-demo.png"
+                data-zoom-alt="腾讯 WorkBuddy 中「聊书」真实对话界面：先画《助推》核心逻辑图，再抛出两个互动问题引导思考"
+              >
+                放大查看 ↗
+              </button>
+            </div>
             <img
-              src="/images/products/liaoshu/skill-card.png"
-              alt="腾讯 WorkBuddy 中的「聊书-轻松读懂一本书」技能卡片"
-              width="1024"
-              height="440"
+              class="hero-shot"
+              src="/images/products/liaoshu/hero-chat-demo.png"
+              alt="腾讯 WorkBuddy 中「聊书」真实对话界面：先画《助推》核心逻辑图，再抛出两个互动问题引导思考"
+              width="1080"
+              height="1087"
               decoding="async"
               fetchpriority="high"
+              data-zoomable
+              title="点击放大查看原图"
             />
+            <figcaption class="hero-win-cap">
+              真实截图：在 WorkBuddy 中先画逻辑图，再边聊边测（点击可放大）
+            </figcaption>
           </figure>
         </div>
       </section>
@@ -487,17 +517,7 @@ const structuredData = [
       <section id="get" aria-labelledby="ls-price">
         <div class="price-card">
           <div class="price-inner">
-            <img
-              class="price-logo"
-              src="/images/products/liaoshu/logo.jpg"
-              alt="聊书-轻松读懂一本书 图标"
-              width="56"
-              height="56"
-              loading="lazy"
-              decoding="async"
-            />
-            <p class="price-title">{SKILL_NAME}</p>
-            <span class="tag">限时早鸟价</span>
+            <span class="tag">WorkBuddy 专属技能 · 限时早鸟价</span>
             <h2 id="ls-price" class="sr-only">价格</h2>
             <p class="price">
               <span class="cur">¥</span><span class="amount">39</span>
@@ -507,6 +527,19 @@ const structuredData = [
             <ul class="marks marks-ok price-list">
               {priceFeatures.map(t => <li>{t}</li>)}
             </ul>
+            <figure class="price-skill-card">
+              <img
+                src="/images/products/liaoshu/skill-card.png"
+                alt="腾讯 WorkBuddy 技能市场中的「聊书-轻松读懂一本书」技能卡片"
+                width="1024"
+                height="440"
+                loading="lazy"
+                decoding="async"
+                data-zoomable
+                title="点击放大查看原图"
+              />
+              <figcaption>腾讯 WorkBuddy 技能市场实拍</figcaption>
+            </figure>
             <a
               class="btn btn-accent price-btn"
               href={WORKBUDDY_URL}
@@ -830,10 +863,10 @@ const structuredData = [
 </script>
 
 <style>
-  /* 产品落地页专属容器宽度（1024px），摆脱博客单栏 832px 窄列导致的挤压与折行 */
+  /* 产品落地页专属容器宽度（1056px），让双栏首屏与下方板块均舒展不拥挤 */
   .ls-layout {
     width: 100%;
-    max-width: 64rem;
+    max-width: 66rem;
     margin-inline: auto;
     padding-inline: 1.25rem;
   }
@@ -895,16 +928,16 @@ const structuredData = [
     color: inherit;
   }
 
-  /* ---------- Hero (Centered Editorial + Studio Stage) ---------- */
+  /* ---------- Hero (Warm Editorial Left-Copy / Right-Demo Split) ---------- */
   .hero {
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
     align-items: center;
-    gap: 2.25rem;
-    padding: 2.5rem 1.25rem 2rem;
+    gap: 2rem;
+    padding: 2rem 1.25rem 1.75rem;
     background-image:
       radial-gradient(
-        ellipse 70% 50% at 50% 0%,
+        ellipse 70% 50% at 30% 0%,
         color-mix(in srgb, var(--ls-orange-soft) 35%, transparent),
         transparent 70%
       ),
@@ -917,8 +950,16 @@ const structuredData = [
 
   @media (min-width: 768px) {
     .hero {
-      gap: 2.75rem;
-      padding: 3.75rem 3rem 3rem;
+      padding: 2.75rem 2.25rem;
+    }
+  }
+
+  @media (min-width: 900px) {
+    .hero {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.04fr);
+      gap: 2.5rem;
+      padding: 2.75rem 2.75rem;
+      text-align: left;
     }
   }
 
@@ -926,7 +967,12 @@ const structuredData = [
     display: flex;
     flex-direction: column;
     align-items: center;
-    max-width: 42rem;
+  }
+
+  @media (min-width: 900px) {
+    .hero-copy {
+      align-items: flex-start;
+    }
   }
 
   .brand-pill {
@@ -934,20 +980,27 @@ const structuredData = [
     flex-wrap: wrap;
     align-items: center;
     justify-content: center;
-    gap: 0.5rem;
-    padding: 0.3rem 0.9rem 0.3rem 0.35rem;
+    gap: 0.3rem 0.42rem;
+    padding: 0.3rem 0.78rem 0.3rem 0.34rem;
     border: 1px solid var(--ls-line-strong);
-    border-radius: 999px;
+    border-radius: 14px;
     background: var(--ls-card);
     box-shadow: 0 2px 8px -2px var(--ls-shadow-sm);
-    font-size: 0.82rem;
-    line-height: 1.3;
+    font-size: 0.78rem;
+    line-height: 1.35;
+  }
+
+  @media (min-width: 520px) {
+    .brand-pill {
+      flex-wrap: nowrap;
+      border-radius: 999px;
+    }
   }
 
   .brand-logo {
     flex-shrink: 0;
-    width: 28px;
-    height: 28px;
+    width: 24px;
+    height: 24px;
     border-radius: 999px;
     object-fit: cover;
   }
@@ -955,57 +1008,77 @@ const structuredData = [
   .brand-name {
     color: var(--ls-ink);
     font-weight: 700;
+    white-space: nowrap;
   }
 
   .brand-sep {
+    display: none;
     color: var(--ls-line-strong);
+  }
+
+  @media (min-width: 520px) {
+    .brand-sep {
+      display: inline;
+    }
   }
 
   .brand-tag {
     color: var(--ls-green);
     font-weight: 600;
+    white-space: nowrap;
   }
 
   .hero h1 {
-    margin-top: 1.35rem;
-    font-size: clamp(1.75rem, 4.4vw, 2.8rem);
+    margin-top: 1.25rem;
+    font-size: clamp(1.9rem, 3.6vw, 2.75rem);
     font-weight: 800;
-    line-height: 1.28;
-    letter-spacing: -0.01em;
+    line-height: 1.24;
+    letter-spacing: -0.015em;
   }
 
   .h1-line {
     display: block;
+    white-space: nowrap;
   }
 
   .lead {
-    max-width: 34rem;
-    margin-top: 1rem;
+    max-width: 31rem;
+    margin-top: 0.95rem;
     color: var(--ls-ink-soft);
-    font-size: clamp(0.98rem, 2vw, 1.08rem);
-    line-height: 1.7;
-    text-wrap: balance;
+    font-size: clamp(0.95rem, 1.6vw, 1.04rem);
+    line-height: 1.72;
+    text-wrap: pretty;
   }
 
   .hero-points {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 0.55rem;
+    gap: 0.5rem;
     margin-top: 1.1rem;
+  }
+
+  @media (min-width: 900px) {
+    .hero-points {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, max-content));
+      justify-content: start;
+      gap: 0.55rem 0.65rem;
+    }
   }
 
   .hero-points li {
     display: inline-flex;
     align-items: center;
     gap: 0.35rem;
-    padding: 0.3rem 0.8rem;
+    padding: 0.28rem 0.75rem;
     border: 1px solid var(--ls-line);
     border-radius: 999px;
     background: var(--ls-card);
     color: var(--ls-ink);
-    font-size: 0.84rem;
+    font-size: 0.82rem;
     font-weight: 500;
+    white-space: nowrap;
   }
 
   .hero-points li::before {
@@ -1018,14 +1091,20 @@ const structuredData = [
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 0.85rem;
-    margin-top: 1.75rem;
+    gap: 0.75rem;
+    margin-top: 1.55rem;
+  }
+
+  @media (min-width: 900px) {
+    .cta-row {
+      justify-content: flex-start;
+    }
   }
 
   .proof {
-    margin-top: 1rem;
+    margin-top: 0.95rem;
     color: var(--ls-ink-soft);
-    font-size: 0.84rem;
+    font-size: 0.83rem;
   }
 
   .btn {
@@ -1081,36 +1160,66 @@ const structuredData = [
     }
   }
 
-  /* ---------- Hero Studio Showcase Stage ---------- */
+  /* ---------- Hero Real WorkBuddy Demo Window ---------- */
   .hero-stage {
     width: 100%;
-    max-width: 44rem;
-    padding: 0.75rem;
-    border: 1px solid var(--ls-line-strong);
-    border-radius: 26px;
-    background: color-mix(in srgb, var(--ls-card) 75%, var(--ls-paper-2));
-    box-shadow:
-      0 2px 6px var(--ls-shadow-sm),
-      0 32px 64px -32px var(--ls-shadow);
+    max-width: 34rem;
+    margin-inline: auto;
   }
 
-  @media (min-width: 768px) {
+  @media (min-width: 900px) {
     .hero-stage {
-      padding: 1rem;
+      max-width: none;
     }
   }
 
-  .hero-card {
+  .hero-window {
     overflow: hidden;
-    border: 1px solid var(--ls-line);
-    border-radius: 18px;
-    background: #fff;
+    border: 1px solid var(--ls-line-strong);
+    border-radius: 20px;
+    background: var(--ls-card);
+    box-shadow:
+      0 2px 6px var(--ls-shadow-sm),
+      0 24px 52px -28px var(--ls-shadow);
   }
 
-  .hero-card img {
+  .hero-win-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem;
+    padding: 0.58rem 0.85rem;
+    border-bottom: 1px solid var(--ls-line);
+    background: var(--ls-paper-2);
+    font-size: 0.76rem;
+    line-height: 1.3;
+  }
+
+  .hero-win-title {
+    overflow: hidden;
+    color: var(--ls-ink-soft);
+    font-family: var(--font-google-sans-code), monospace;
+    font-size: 0.74rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .hero-shot {
     display: block;
     width: 100%;
     height: auto;
+    background: #fff;
+    cursor: zoom-in;
+  }
+
+  .hero-win-cap {
+    padding: 0.55rem 0.9rem;
+    border-top: 1px solid var(--ls-line);
+    background: var(--ls-paper-2);
+    color: var(--ls-ink-soft);
+    font-size: 0.76rem;
+    line-height: 1.45;
+    text-align: center;
   }
 
   /* ---------- Section heads ---------- */
@@ -1657,21 +1766,32 @@ const structuredData = [
     margin-inline: auto;
   }
 
-  .price-logo {
-    display: block;
-    width: 56px;
-    height: 56px;
-    margin: 0 auto 0.7rem;
+  .price-skill-card {
+    max-width: 34rem;
+    margin: 1.4rem auto 0;
+    overflow: hidden;
     border: 1px solid var(--ls-line-strong);
-    border-radius: 15px;
-    object-fit: cover;
-    box-shadow: 0 8px 20px -8px var(--ls-shadow);
+    border-radius: 16px;
+    background: #fff;
+    box-shadow:
+      0 2px 6px var(--ls-shadow-sm),
+      0 18px 36px -24px var(--ls-shadow);
   }
 
-  .price-title {
-    margin-bottom: 0.5rem;
-    font-size: 1.15rem;
-    font-weight: 700;
+  .price-skill-card img {
+    display: block;
+    width: 100%;
+    height: auto;
+    cursor: zoom-in;
+  }
+
+  .price-skill-card figcaption {
+    padding: 0.4rem 0.75rem;
+    border-top: 1px solid var(--ls-line);
+    background: var(--ls-paper-2);
+    color: var(--ls-ink-soft);
+    font-size: 0.76rem;
+    line-height: 1.4;
   }
 
   .tag {

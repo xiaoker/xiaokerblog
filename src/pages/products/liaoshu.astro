@@ -325,22 +325,27 @@ const structuredData = [
         </div>
       </section>
 
-      <!-- ① 触发：痛点镜像 -->
+      <!-- ① 触发：痛点镜像（轻量三行引语清单，与下方三列卡片拉开视觉节奏） -->
       <section aria-labelledby="ls-pain">
         <header class="sec-head">
           <p class="eyebrow">SOUND FAMILIAR?</p>
           <h2 id="ls-pain">你是不是也有类似的情况？</h2>
         </header>
-        <div class="grid-3">
+        <ul class="pain-list">
           {
             pains.map(p => (
-              <article class="card pain">
-                <h3>{p.title}</h3>
-                <p>{p.body}</p>
-              </article>
+              <li class="pain-row">
+                <span class="pain-mark" aria-hidden="true">
+                  ×
+                </span>
+                <div class="pain-body">
+                  <h3>{p.title}</h3>
+                  <p>{p.body}</p>
+                </div>
+              </li>
             ))
           }
-        </div>
+        </ul>
         <p class="reframe">
           不是你不够自律，<mark>是方法该换了。</mark>
         </p>
@@ -874,7 +879,7 @@ const structuredData = [
   .ls {
     --ls-paper: #faf8ec;
     --ls-paper-2: #f2eedf;
-    --ls-card: #fffdf7;
+    --ls-card: #fbf9f1;
     --ls-ink: #26302a;
     --ls-ink-soft: #5f6862;
     --ls-green: #4f6f5b;
@@ -882,8 +887,8 @@ const structuredData = [
     --ls-on-green: #ffffff;
     --ls-orange: #c95f2a;
     --ls-orange-soft: #f5d9c2;
-    --ls-line: #e7e1cd;
-    --ls-line-strong: #d6cfb8;
+    --ls-line: #e2dbc6;
+    --ls-line-strong: #d3cbb2;
     --ls-dot: rgba(79, 111, 91, 0.12);
     --ls-shadow: rgba(38, 48, 42, 0.22);
     --ls-shadow-sm: rgba(38, 48, 42, 0.08);
@@ -1348,28 +1353,69 @@ const structuredData = [
     margin-bottom: 1rem;
   }
 
-  /* ---------- Pain ---------- */
-  .pain {
-    border-left: 4px solid var(--ls-orange);
+  /* ---------- Pain (Compact Editorial Quote List) ---------- */
+  .pain-list {
+    max-width: 44rem;
+    margin-inline: auto;
+    overflow: hidden;
+    border: 1px solid var(--ls-line);
+    border-radius: 20px;
+    background: var(--ls-card);
+    box-shadow:
+      0 1px 2px var(--ls-shadow-sm),
+      0 10px 24px -20px var(--ls-shadow);
   }
 
-  .pain h3 {
-    margin-top: 0;
+  .pain-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.9rem;
+    padding: 1.15rem 1.4rem;
+    border-bottom: 1px solid var(--ls-line);
+  }
+
+  .pain-row:last-child {
+    border-bottom: 0;
+  }
+
+  .pain-mark {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 1.55rem;
+    height: 1.55rem;
+    margin-top: 0.15rem;
+    border-radius: 999px;
+    background: var(--ls-orange-soft);
+    color: var(--ls-orange);
+    font-family: var(--font-google-sans-code), monospace;
+    font-size: 0.85rem;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .pain-body h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.45;
+  }
+
+  .pain-body p {
+    margin-top: 0.2rem;
+    color: var(--ls-ink-soft);
+    font-size: 0.89rem;
+    line-height: 1.65;
   }
 
   .reframe {
     position: relative;
     max-width: 34rem;
-    margin: 2.25rem auto 0;
+    margin: 2rem auto 0;
     padding: 1.1rem 1.5rem;
     border-block: 1px dashed var(--ls-line-strong);
     font-size: clamp(1.2rem, 3.5vw, 1.45rem);
     font-weight: 700;
     text-align: center;
-  }
-
-  .reason {
-    border-top: 3px solid var(--ls-green);
   }
 
   /* ---------- Try it (Segmented Control) ---------- */
@@ -1463,9 +1509,9 @@ const structuredData = [
     justify-content: space-between;
     gap: 0.75rem;
     padding: 0.6rem 0.9rem;
-    border-bottom: 1px solid #eceae4;
-    background: #f8f7f3;
-    color: #6b7280;
+    border-bottom: 1px solid var(--ls-line);
+    background: var(--ls-paper-2);
+    color: var(--ls-ink-soft);
     font-size: 0.76rem;
   }
 
@@ -1479,7 +1525,7 @@ const structuredData = [
     width: 9px;
     height: 9px;
     border-radius: 999px;
-    background: #d6d3cb;
+    background: var(--ls-line-strong);
   }
 
   .try-bar-title {
@@ -1492,10 +1538,10 @@ const structuredData = [
   .try-zoom-btn {
     flex-shrink: 0;
     padding: 0.15rem 0.55rem;
-    border: 1px solid #dedad0;
+    border: 1px solid var(--ls-line-strong);
     border-radius: 6px;
-    background: #fff;
-    color: #374151;
+    background: var(--ls-card);
+    color: var(--ls-ink);
     font-size: 0.74rem;
     font-weight: 600;
     transition:
@@ -1505,8 +1551,8 @@ const structuredData = [
 
   @media (hover: hover) and (pointer: fine) {
     .try-zoom-btn:hover {
-      border-color: #9ca3af;
-      background: #f3f4f6;
+      border-color: var(--ls-green);
+      background: var(--ls-green-soft);
     }
   }
 

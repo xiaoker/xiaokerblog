@@ -78,3 +78,10 @@ html[data-theme="dark"] {
 :target {
   scroll-margin-block: 1rem;
 }
+
+/* 缩短 Astro View Transitions 动画时长至 90ms，配合视口预取实现近乎瞬开的站内切换 */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 90ms;
+  animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+}

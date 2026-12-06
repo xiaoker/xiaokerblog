@@ -151,6 +151,26 @@ const structuredData = customStructuredData ?? defaultStructuredData;
 
     <ClientRouter />
 
+    <!-- Speculation Rules: Chrome/Edge 悬停时瞬时预渲染站内页面，实现 0ms 切换 -->
+    <script
+      type="speculationrules"
+      is:inline
+      set:html={JSON.stringify({
+        prerender: [
+          {
+            where: {
+              and: [
+                { href_matches: "/*" },
+                { not: { href_matches: "/rss.xml" } },
+                { not: { href_matches: "/sitemap*" } },
+              ],
+            },
+            eagerness: "moderate",
+          },
+        ],
+      })}
+    />
+
     <!-- Minimal inline script to prevent FOUC - sets theme immediately -->
     <script is:inline>
       (function () {
@@ -187,27 +207,45 @@ const structuredData = customStructuredData ?? defaultStructuredData;
     <!-- Load full theme logic -->
     <script src="../scripts/theme.ts"></script>
 
-    <!-- Google Analytics -->
+    <!-- Google Analytics（空闲时延迟加载，零阻塞首屏 FCP / LCP） -->
     {
       PUBLIC_GOOGLE_ANALYTICS_ID && (
-        <>
-          <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${PUBLIC_GOOGLE_ANALYTICS_ID}`}></script>
-          <script is:inline define:vars={{ PUBLIC_GOOGLE_ANALYTICS_ID }}>
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', PUBLIC_GOOGLE_ANALYTICS_ID);
-            
-            // 确保在 Astro 的单页面无刷新跳转 (ViewTransitions) 中也能正确触发页面访问统计
-            document.addEventListener('astro:page-load', () => {
-              if (typeof gtag === 'function') {
-                gtag('event', 'page_view', {
+        <script is:inline define:vars={{ PUBLIC_GOOGLE_ANALYTICS_ID }}>
+          (function () {
+            let loaded = false;
+            function loadGA() {
+              if (loaded) return;
+              loaded = true;
+              window.dataLayer = window.dataLayer || [];
+              window.gtag = function () {
+                window.dataLayer.push(arguments);
+              };
+              window.gtag("js", new Date());
+              window.gtag("config", PUBLIC_GOOGLE_ANALYTICS_ID);
+
+              const s = document.createElement("script");
+              s.async = true;
+              s.src = `https://www.googletagmanager.com/gtag/js?id=${PUBLIC_GOOGLE_ANALYTICS_ID}`;
+              document.head.appendChild(s);
+            }
+
+            if ("requestIdleCallback" in window) {
+              window.requestIdleCallback(loadGA, { timeout: 2500 });
+            } else {
+              window.addEventListener("load", () => setTimeout(loadGA, 800), {
+                once: true,
+              });
+            }
+
+            document.addEventListener("astro:page-load", () => {
+              if (loaded && typeof window.gtag === "function") {
+                window.gtag("event", "page_view", {
                   page_path: window.location.pathname,
                 });
               }
             });
-          </script>
-        </>
+          })();
+        </script>
       )
     }
   </body>

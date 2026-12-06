@@ -161,70 +161,136 @@ const faqs = [
     a: "一次购买后可以无限次使用，书单里的每一本都能聊（以 WorkBuddy 页面说明为准）。",
   },
 ];
+const PRODUCTS_URL = new URL("/products/", SITE.website).href;
 const PAGE_URL = new URL("/products/liaoshu/", SITE.website).href;
 const COVER_URL = new URL("/images/products/liaoshu/cover.jpg", SITE.website)
   .href;
+const HERO_SHOT_URL = new URL(
+  "/images/products/liaoshu/hero-chat-demo.png",
+  SITE.website
+).href;
+const INSTALL_SHOT_URL = new URL(
+  "/images/products/liaoshu/install-workbuddy.png",
+  SITE.website
+).href;
+const MAP_SHOT_URLS = books.map(b => new URL(b.image, SITE.website).href);
 
-const seoTitle = `聊书 - AI 读书与深度拆书技能（腾讯 WorkBuddy）| ${SITE.title}`;
+const seoTitle = `聊书 - 腾讯 WorkBuddy AI 读书与拆书技能 | ${SITE.title}`;
 const seoDesc =
-  "「聊书-轻松读懂一本书」是基于认知科学的 1 对 1 AI 阅读导师，已上架腾讯 WorkBuddy。发一句书名，最快 15 分钟画出全书认知地图，互动自测内化成思维模型，早鸟价 ¥39 终身买断。";
+  "「聊书-轻松读懂一本书」是已上架腾讯 WorkBuddy 的 AI 读书技能：发一句书名，15 分钟画全书认知地图，像聊天一样边测边练学会一本书，早鸟价 ¥39 终身买断。";
 
-const structuredData = [
-  {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    name: SKILL_NAME,
-    alternateName: "聊书",
-    description: seoDesc,
-    url: PAGE_URL,
-    image: COVER_URL,
-    applicationCategory: "EducationalApplication",
-    operatingSystem: "Windows, macOS (腾讯 WorkBuddy)",
-    inLanguage: "zh-CN",
-    author: {
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
       "@type": "Person",
+      "@id": `${SITE.website}#author`,
       name: SITE.author,
       url: SITE.website,
     },
-    offers: {
-      "@type": "Offer",
-      price: "39",
-      priceCurrency: "CNY",
-      availability: "https://schema.org/InStock",
-      url: WORKBUDDY_URL,
+    {
+      "@type": "SoftwareApplication",
+      "@id": `${PAGE_URL}#software`,
+      name: SKILL_NAME,
+      alternateName: ["聊书", "聊书技能", "聊书 AI 读书技能"],
+      description: seoDesc,
+      url: PAGE_URL,
+      image: COVER_URL,
+      screenshot: [HERO_SHOT_URL, ...MAP_SHOT_URLS],
+      applicationCategory: "EducationalApplication",
+      applicationSubCategory: "AI Reading Mentor / AI Agent Skill",
+      operatingSystem: "Windows, macOS",
+      softwareRequirements: "腾讯 WorkBuddy 客户端（macOS / Windows）",
+      inLanguage: "zh-CN",
+      featureList: [
+        "15 分钟生成全书认知地图与关键支点",
+        "1 对 1 先猜再讲互动式深度拆书",
+        "5 级理解度自测与换角度再讲解",
+        "三步实战演练，内化成可复用思维模型",
+        "零配置，在腾讯 WorkBuddy 发送「带我读《书名》」即可使用",
+      ],
+      author: { "@id": `${SITE.website}#author` },
+      offers: {
+        "@type": "Offer",
+        price: "39",
+        priceCurrency: "CNY",
+        availability: "https://schema.org/InStock",
+        url: WORKBUDDY_URL,
+        seller: { "@id": `${SITE.website}#author` },
+      },
     },
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: faqs.map(f => ({
-      "@type": "Question",
-      name: f.q,
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: f.a,
-      },
-    })),
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      {
-        "@type": "ListItem",
-        position: 1,
-        name: SITE.title,
-        item: SITE.website,
-      },
-      {
-        "@type": "ListItem",
-        position: 2,
-        name: SKILL_NAME,
-        item: PAGE_URL,
-      },
-    ],
-  },
-];
+    {
+      "@type": "HowTo",
+      "@id": `${PAGE_URL}#howto`,
+      name: "如何在腾讯 WorkBuddy 中安装并使用「聊书」技能读一本书",
+      description:
+        "三步上手「聊书-轻松读懂一本书」AI 读书技能，发一句书名即可开始 1 对 1 互动拆书。",
+      image: INSTALL_SHOT_URL,
+      totalTime: "PT3M",
+      step: [
+        {
+          "@type": "HowToStep",
+          position: 1,
+          name: "安装腾讯 WorkBuddy 客户端",
+          text: "在 macOS 或 Windows 电脑上免费下载安装并登录腾讯 WorkBuddy 客户端。",
+          url: `${PAGE_URL}#how`,
+        },
+        {
+          "@type": "HowToStep",
+          position: 2,
+          name: "获取「聊书-轻松读懂一本书」技能",
+          text: "点击一键唤起链接，或在 WorkBuddy「专家·技能·连接器 → 技能」市场中搜索「聊书-轻松读懂一本书」获取并开启。",
+          image: INSTALL_SHOT_URL,
+          url: `${PAGE_URL}#how`,
+        },
+        {
+          "@type": "HowToStep",
+          position: 3,
+          name: "发送一句书名开始互动聊书",
+          text: "在对话中发送「带我读《书名》」，聊书会先画出全书认知地图，再陪你边聊边测、结合你的问题学会这本书。",
+          image: HERO_SHOT_URL,
+          url: `${PAGE_URL}#how`,
+        },
+      ],
+    },
+    {
+      "@type": "FAQPage",
+      "@id": `${PAGE_URL}#faq`,
+      mainEntity: faqs.map(f => ({
+        "@type": "Question",
+        name: f.q,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: f.a,
+        },
+      })),
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": `${PAGE_URL}#breadcrumb`,
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: SITE.title,
+          item: SITE.website,
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "产品",
+          item: PRODUCTS_URL,
+        },
+        {
+          "@type": "ListItem",
+          position: 3,
+          name: SKILL_NAME,
+          item: PAGE_URL,
+        },
+      ],
+    },
+  ],
+};
 ---
 
 <Layout
@@ -237,9 +303,16 @@ const structuredData = [
   <Fragment slot="head">
     <meta
       name="keywords"
-      content="聊书,AI读书,AI拆书,AI阅读导师,WorkBuddy技能,腾讯WorkBuddy,读书方法,认知地图,思维模型,啸傲"
+      content="聊书,聊书-轻松读懂一本书,AI读书,AI拆书,AI智能体技能,AI阅读导师,WorkBuddy技能,腾讯WorkBuddy,WorkBuddy技能市场,认知地图,思维模型,像聊天一样读书,啸傲"
     />
     <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <link
+      rel="preload"
+      as="image"
+      href="/images/products/liaoshu/hero-chat-demo.png"
+      fetchpriority="high"
+    />
   </Fragment>
   <Header />
   <main id="main-content" class="ls-layout" data-pagefind-body>
@@ -525,7 +598,9 @@ const structuredData = [
         <div class="price-card">
           <div class="price-inner">
             <span class="tag">WorkBuddy 专属技能 · 限时早鸟价</span>
-            <h2 id="ls-price" class="sr-only">价格</h2>
+            <h2 id="ls-price" class="sr-only">
+              聊书（腾讯 WorkBuddy AI 读书技能）早鸟价格与买断权益
+            </h2>
             <p class="price">
               <span class="cur">¥</span><span class="amount">39</span>
             </p>

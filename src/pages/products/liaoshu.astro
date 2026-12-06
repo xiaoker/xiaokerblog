@@ -957,7 +957,8 @@ const structuredData = [
   @media (min-width: 900px) {
     .hero {
       grid-template-columns: minmax(0, 1fr) minmax(0, 1.04fr);
-      gap: 2.5rem;
+      align-items: stretch;
+      gap: 2.75rem;
       padding: 2.75rem 2.75rem;
       text-align: left;
     }
@@ -972,6 +973,8 @@ const structuredData = [
   @media (min-width: 900px) {
     .hero-copy {
       align-items: flex-start;
+      justify-content: space-between;
+      padding-block: 0.35rem;
     }
   }
 
@@ -1029,10 +1032,10 @@ const structuredData = [
   }
 
   .hero h1 {
-    margin-top: 1.25rem;
+    margin-top: 1.5rem;
     font-size: clamp(1.9rem, 3.6vw, 2.75rem);
     font-weight: 800;
-    line-height: 1.24;
+    line-height: 1.26;
     letter-spacing: -0.015em;
   }
 
@@ -1043,10 +1046,10 @@ const structuredData = [
 
   .lead {
     max-width: 31rem;
-    margin-top: 0.95rem;
+    margin-top: 1.15rem;
     color: var(--ls-ink-soft);
     font-size: clamp(0.95rem, 1.6vw, 1.04rem);
-    line-height: 1.72;
+    line-height: 1.75;
     text-wrap: pretty;
   }
 
@@ -1054,8 +1057,8 @@ const structuredData = [
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 0.5rem;
-    margin-top: 1.1rem;
+    gap: 0.55rem;
+    margin-top: 1.35rem;
   }
 
   @media (min-width: 900px) {
@@ -1063,7 +1066,7 @@ const structuredData = [
       display: grid;
       grid-template-columns: repeat(2, minmax(0, max-content));
       justify-content: start;
-      gap: 0.55rem 0.65rem;
+      gap: 0.7rem 0.75rem;
     }
   }
 
@@ -1071,7 +1074,7 @@ const structuredData = [
     display: inline-flex;
     align-items: center;
     gap: 0.35rem;
-    padding: 0.28rem 0.75rem;
+    padding: 0.34rem 0.82rem;
     border: 1px solid var(--ls-line);
     border-radius: 999px;
     background: var(--ls-card);
@@ -1091,8 +1094,8 @@ const structuredData = [
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 0.75rem;
-    margin-top: 1.55rem;
+    gap: 0.85rem;
+    margin-top: 1.75rem;
   }
 
   @media (min-width: 900px) {
@@ -1102,7 +1105,7 @@ const structuredData = [
   }
 
   .proof {
-    margin-top: 0.95rem;
+    margin-top: 1.15rem;
     color: var(--ls-ink-soft);
     font-size: 0.83rem;
   }
@@ -1950,8 +1953,9 @@ const structuredData = [
   }
 
   .install-shot {
-    margin-top: 1rem;
-    padding: 0.65rem;
+    max-width: 42rem;
+    margin: 1.25rem auto 0;
+    padding: 0.75rem;
   }
 
   .install-shot .shot {

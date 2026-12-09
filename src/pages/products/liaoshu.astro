@@ -46,6 +46,7 @@ const books = [
     id: "sapiens",
     title: "人类简史",
     author: "尤瓦尔·赫拉利",
+    genre: "历史社科",
     highlight:
       "四幕剧一条主线：把几十万年人类史压成「认知革命 → 农业革命 → 融合统一 → 科学革命」。",
     image: "/images/products/liaoshu/map-sapiens.jpg",
@@ -59,6 +60,7 @@ const books = [
     id: "logic",
     title: "底层逻辑",
     author: "刘润",
+    genre: "商业方法论",
     highlight:
       "全书总开关：先提炼出「底层逻辑 + 环境变量 = 方法论」，后面五章都是在给这个公式填血肉。",
     image: "/images/products/liaoshu/map-logic.jpg",
@@ -72,6 +74,7 @@ const books = [
     id: "wangyangming",
     title: "知行合一王阳明",
     author: "度阴山",
+    genre: "人物传记",
     highlight:
       "从故事到方法：把人物传记拆成「四场硬仗验证 + 两个外篇法门」的两步论证链。",
     image: "/images/products/liaoshu/map-wangyangming.jpg",
@@ -345,26 +348,29 @@ const structuredData = {
             <span class="brand-sep" aria-hidden="true">·</span>
             <span class="brand-tag">已上架腾讯 WorkBuddy 的 AI 读书技能</span>
           </div>
-          <h1 id="ls-title">
-            <span class="h1-line">像聊天一样</span>
-            <span class="h1-line">把一本书<mark>轻松学会</mark></span>
-          </h1>
+          <div class="hero-heading">
+            <p class="hero-kicker">告别被动翻书与 AI 摘要</p>
+            <h1 id="ls-title">
+              <span class="h1-line">像聊天一样</span>
+              <span class="h1-line">把一本书<mark>主动学到手</mark></span>
+            </h1>
+          </div>
           <p class="lead">
             安装「聊书」技能，发一句「带我读《书名》」，聊书会像一个阅读导师陪你边聊边练，结合你的问题来学习一本书。
           </p>
-          <ul class="hero-points" aria-label="核心卖点">
-            <li>最快 15 分钟抓住全书框架</li>
-            <li>1 对 1 互动自测不遗忘</li>
-            <li>内化成随手能用的思维模型</li>
-            <li>零基础，发一句书名即用</li>
-          </ul>
+          <ol class="hero-points" aria-label="主动学习四步闭环">
+            <li><span class="pt-no">01</span>结合你的经验和目标主动学习</li>
+            <li><span class="pt-no">02</span>帮你画出寻宝图看全局</li>
+            <li><span class="pt-no">03</span>多轮提问来提升学习效果</li>
+            <li><span class="pt-no">04</span>随时带入你的问题实战</li>
+          </ol>
           <div class="cta-row">
             <a class="btn btn-accent" href="#get">
               早鸟价 ¥39 · 终身买断
               <span aria-hidden="true">→</span>
             </a>
             <a class="btn btn-primary" href="#try">
-              先看拆书效果
+              看看怎么聊一本书
               <span aria-hidden="true">↓</span>
             </a>
           </div>
@@ -381,7 +387,8 @@ const structuredData = {
                   <i></i>
                 </>
               </span>
-              <span class="hero-win-title">WorkBuddy · 聊书 — 真实对话实拍</span
+              <span class="hero-win-title"
+                >WorkBuddy · 聊书 — 主动式对聊实拍</span
               >
               <button
                 type="button"
@@ -410,36 +417,88 @@ const structuredData = {
               />
             </picture>
             <figcaption class="hero-win-cap">
-              真实截图：在 WorkBuddy 中先画逻辑图，再边聊边测（点击可放大）
+              <span><b>图上</b>先拆出核心逻辑链</span>
+              <span><b>图下</b>立刻抛 2 问引导动脑</span>
             </figcaption>
           </figure>
         </div>
       </section>
 
-      <!-- ① 触发：痛点镜像（轻量三行引语清单，与下方三列卡片拉开视觉节奏） -->
+      <!-- ① 触发：痛点镜像（横向三栏定制图标面板 + 统一转折底栏） -->
       <section aria-labelledby="ls-pain">
         <header class="sec-head">
           <p class="eyebrow">SOUND FAMILIAR?</p>
-          <h2 id="ls-pain">你是不是也有类似的情况？</h2>
+          <h2 id="ls-pain">买书像囤粮，读完却留不下？</h2>
+          <p class="sec-sub">
+            职场人、创业者和终身学习者，几乎都卡在这三个读书死循环里：
+          </p>
         </header>
         <div class="pain-panel">
           <ul class="pain-list">
-            {
-              pains.map(p => (
-                <li class="pain-row">
-                  <span class="pain-mark" aria-hidden="true">
-                    ×
-                  </span>
-                  <div class="pain-body">
-                    <h3>{p.title}</h3>
-                    <p>{p.body}</p>
-                  </div>
-                </li>
-              ))
-            }
+            <li class="pain-row">
+              <span class="pain-icon" aria-hidden="true">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.75"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"
+                  ></path>
+                  <path d="M9 7h6"></path>
+                </svg>
+              </span>
+              <div class="pain-body">
+                <h3>{pains[0].title}</h3>
+                <p>{pains[0].body}</p>
+              </div>
+            </li>
+            <li class="pain-row">
+              <span class="pain-icon" aria-hidden="true">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.75"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <path d="M12 7v5l3 2"></path>
+                </svg>
+              </span>
+              <div class="pain-body">
+                <h3>{pains[1].title}</h3>
+                <p>{pains[1].body}</p>
+              </div>
+            </li>
+            <li class="pain-row">
+              <span class="pain-icon" aria-hidden="true">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.75"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"
+                  ></path>
+                  <path d="M9 10h6"></path>
+                </svg>
+              </span>
+              <div class="pain-body">
+                <h3>{pains[2].title}</h3>
+                <p>{pains[2].body}</p>
+              </div>
+            </li>
           </ul>
           <p class="reframe">
-            不是你不够自律，<mark>是方法该换了</mark>。
+            不是你不够自律，<mark>是被动输入的方法该换了</mark>。
           </p>
         </div>
       </section>
@@ -448,7 +507,11 @@ const structuredData = {
       <section aria-labelledby="ls-why">
         <header class="sec-head">
           <p class="eyebrow">WHY LIAOSHU</p>
-          <h2 id="ls-why">为什么不用传统方式读书，而是用「聊书」？</h2>
+          <h2 id="ls-why">不是读完一本书，而是把作者的思维装进脑子里</h2>
+          <p class="sec-sub">
+            聊书把认知科学里的「主动回忆」与「刻意练习」，藏进了日常 1 对 1
+            对话里。
+          </p>
         </header>
         <div class="grid-3">
           {
@@ -505,6 +568,7 @@ const structuredData = {
               <div class="try-map">
                 <div class="try-meta">
                   <p class="try-label">
+                    <span class="try-genre">{b.genre}</span>
                     聊书真实生成 · 《{b.title}》 · {b.author}
                   </p>
                   <p class="try-highlight">{b.highlight}</p>
@@ -556,36 +620,115 @@ const structuredData = {
         </p>
       </section>
 
-      <!-- ③ 酬赏：四步通关 -->
+      <!-- ③ 酬赏：四步主动学习闭环（配定制线性 SVG 图标） -->
       <section aria-labelledby="ls-steps">
         <header class="sec-head">
-          <p class="eyebrow">HOW IT WORKS</p>
-          <h2 id="ls-steps">像游戏通关一样，聊透一本书</h2>
+          <p class="eyebrow">ACTIVE LEARNING LOOP</p>
+          <h2 id="ls-steps">四步主动学习闭环：从“看过”变成“会用”</h2>
           <p class="sec-sub">以用为学，才叫读书，否则只是翻书。</p>
         </header>
         <ol class="steps">
-          {
-            steps.map((s, i) => (
-              <li class="step">
-                <span class="step-no">{i + 1}</span>
-                <div>
-                  <h3>{s.title}</h3>
-                  <p>{s.body}</p>
-                  <span class="reward">你会得到：{s.reward}</span>
-                </div>
-              </li>
-            ))
-          }
+          <li class="step">
+            <span class="step-no" aria-hidden="true">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"
+                ></polygon>
+                <line x1="9" y1="3" x2="9" y2="18"></line>
+                <line x1="15" y1="6" x2="15" y2="21"></line>
+              </svg>
+            </span>
+            <div>
+              <span class="step-kicker">STEP 01</span>
+              <h3>{steps[0].title}</h3>
+              <p>{steps[0].body}</p>
+              <span class="reward">✦ 收获：{steps[0].reward}</span>
+            </div>
+          </li>
+          <li class="step">
+            <span class="step-no" aria-hidden="true">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"
+                ></path>
+              </svg>
+            </span>
+            <div>
+              <span class="step-kicker">STEP 02</span>
+              <h3>{steps[1].title}</h3>
+              <p>{steps[1].body}</p>
+              <span class="reward">✦ 收获：{steps[1].reward}</span>
+            </div>
+          </li>
+          <li class="step">
+            <span class="step-no" aria-hidden="true">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M3 20h18"></path>
+                <path d="M6 16v-3"></path>
+                <path d="M10 16v-6"></path>
+                <path d="M14 16V7"></path>
+                <path d="M18 16V4"></path>
+              </svg>
+            </span>
+            <div>
+              <span class="step-kicker">STEP 03</span>
+              <h3>{steps[2].title}</h3>
+              <p>{steps[2].body}</p>
+              <span class="reward">✦ 收获：{steps[2].reward}</span>
+            </div>
+          </li>
+          <li class="step">
+            <span class="step-no" aria-hidden="true">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <circle cx="12" cy="12" r="9"></circle>
+                <circle cx="12" cy="12" r="5"></circle>
+                <circle cx="12" cy="12" r="1.5" fill="currentColor"></circle>
+              </svg>
+            </span>
+            <div>
+              <span class="step-kicker">STEP 04</span>
+              <h3>{steps[3].title}</h3>
+              <p>{steps[3].body}</p>
+              <span class="reward">✦ 收获：{steps[3].reward}</span>
+            </div>
+          </li>
         </ol>
       </section>
 
-      <!-- 动机：回应疑问 -->
-      <section aria-labelledby="ls-vs">
+      <!-- 动机：深墨绿反差舞台（回应最大购买顾虑 + 诚实适用边界） -->
+      <section class="forest-band" aria-labelledby="ls-vs">
         <header class="sec-head">
           <p class="eyebrow">VS AI SUMMARY</p>
-          <h2 id="ls-vs">比 AI 总结一本书好在哪？</h2>
+          <h2 id="ls-vs">自己问 AI 总结一本书，为什么还是记不住？</h2>
           <p class="sec-sub">
-            总结给你的是答案，聊书带你走一遍作者得出答案的过程。
+            总结给你的是现成答案；聊书带你亲手走一遍作者得出答案的思考过程。
           </p>
         </header>
         <div class="vs-wrap">
@@ -594,7 +737,7 @@ const structuredData = {
               <tr>
                 <th scope="col"><span class="sr-only">对比项</span></th>
                 <th scope="col" class="vs-summary">直接让 AI 总结</th>
-                <th scope="col" class="vs-liaoshu">用聊书</th>
+                <th scope="col" class="vs-liaoshu">用「聊书」主动学</th>
               </tr>
             </thead>
             <tbody>
@@ -602,17 +745,42 @@ const structuredData = {
                 vsSummary.map(row => (
                   <tr>
                     <th scope="row">{row.dim}</th>
-                    <td class="vs-summary">{row.summary}</td>
-                    <td class="vs-liaoshu">{row.liaoshu}</td>
+                    <td class="vs-summary">
+                      <span class="vs-mark is-no" aria-hidden="true">
+                        —
+                      </span>
+                      <span>{row.summary}</span>
+                    </td>
+                    <td class="vs-liaoshu">
+                      <span class="vs-mark is-ok" aria-hidden="true">
+                        ✓
+                      </span>
+                      <span>{row.liaoshu}</span>
+                    </td>
                   </tr>
                 ))
               }
             </tbody>
           </table>
         </div>
-        <p class="vs-foot">
-          总结适合快速了解一本书讲了什么；想真正学会、以后用得上，就需要聊。
-        </p>
+
+        <!-- 诚实适用边界：主动筛选目标用户，大幅提升信任与转化 -->
+        <div class="fit-grid" aria-label="适用人群与诚实说明">
+          <div class="fit-box is-yes">
+            <span class="fit-tag">最适合你</span>
+            <p>
+              常读<strong>商业、投资、心理、方法论、社科</strong
+              >等非虚构书籍，想快速看懂框架并真正在工作生活里用起来的人。
+            </p>
+          </div>
+          <div class="fit-box is-no">
+            <span class="fit-tag">诚实劝退</span>
+            <p>
+              如果你主要读<strong>小说、诗歌等纯文学作品</strong
+              >，更推荐自己沉浸逐字阅读，这个技能不适合替代文学审美。
+            </p>
+          </div>
+        </div>
       </section>
 
       <!-- 提示：全宽上下流式价格卡 -->
@@ -627,7 +795,11 @@ const structuredData = {
               <span class="cur">¥</span><span class="amount">39</span>
             </p>
             <p class="price-sub">不到一本纸质书的价格 · 终身买断</p>
-            <p class="price-sub2">一次获取 · 陪你读透书单里每一本书</p>
+            <div class="price-anchor" aria-label="价格价值对比">
+              <span>一本纸质书 ¥59+（容易买来吃灰）</span>
+              <i aria-hidden="true">vs</i>
+              <strong>聊书买断 ¥39（书单无限次陪练）</strong>
+            </div>
             <ul class="marks marks-ok price-list">
               {priceFeatures.map(t => <li>{t}</li>)}
             </ul>
@@ -694,8 +866,17 @@ const structuredData = {
           <li class="card">
             <span class="num">STEP 2</span>
             <h3>获取「聊书」</h3>
-            <p>
-              也可在技能市场搜 <code>聊书-轻松读懂一本书</code>
+            <p class="install-search-row">
+              也可在技能市场搜
+              <code id="ls-skill-name">{SKILL_NAME}</code>
+              <button
+                type="button"
+                class="mini-copy"
+                data-copy-target="ls-skill-name"
+                aria-label="复制技能名称"
+              >
+                复制
+              </button>
             </p>
             <a
               class="btn btn-accent install-cta"
@@ -711,7 +892,17 @@ const structuredData = {
             <span class="num">STEP 3</span>
             <h3>发一句话开聊</h3>
             <p>随时可打断、追问或跳过。</p>
-            <div class="install-pill">带我读《书名》</div>
+            <div class="install-pill">
+              <span id="ls-step-prompt">带我读《书名》</span>
+              <button
+                type="button"
+                class="mini-copy"
+                data-copy-target="ls-step-prompt"
+                aria-label="复制开聊示例"
+              >
+                复制
+              </button>
+            </div>
           </li>
         </ol>
         <figure class="install-shot panel">
@@ -789,6 +980,16 @@ const structuredData = {
             placeholder="比如：人类简史"
             autocomplete="off"
           />
+          <div class="book-chips" role="group" aria-label="快捷选书示例">
+            <span>试试点选：</span>
+            {
+              ["人类简史", "底层逻辑", "助推"].map(name => (
+                <button type="button" class="book-chip" data-book-preset={name}>
+                  《{name}》
+                </button>
+              ))
+            }
+          </div>
           <div class="prompt">
             <span id="ls-prompt-out"
               >带我读《<span id="ls-book-out">书名</span>》</span
@@ -850,6 +1051,7 @@ const structuredData = {
           ✕
         </button>
         <img data-lightbox-img alt="" />
+        <p class="lightbox-hint">点击图片或按 Esc 关闭</p>
       </dialog>
     </div>
   </main>
@@ -930,13 +1132,26 @@ const structuredData = {
       globalThis.setTimeout(warmMapImages, 1500);
     }
 
-    /* 写下你的书 */
+    /* 写下你的书 + 快捷选书芯片 */
     const input = root.querySelector<HTMLInputElement>("#ls-book");
     const out = root.querySelector<HTMLElement>("#ls-book-out");
-    input?.addEventListener("input", () => {
-      const value = input.value.replace(/[《》]/g, "").trim();
+    const syncBook = (raw: string) => {
+      const value = raw.replace(/[《》]/g, "").trim();
       if (out) out.textContent = value || "书名";
-    });
+    };
+    input?.addEventListener("input", () => syncBook(input.value));
+    root
+      .querySelectorAll<HTMLButtonElement>("button[data-book-preset]")
+      .forEach(chip => {
+        chip.addEventListener("click", () => {
+          const name = chip.dataset.bookPreset ?? "";
+          if (input) {
+            input.value = name;
+            input.focus();
+          }
+          syncBook(name);
+        });
+      });
 
     /* 图片点击放大灯箱 */
     const dialog = root.querySelector<HTMLDialogElement>("[data-lightbox]");
@@ -1037,8 +1252,8 @@ const structuredData = {
 
     display: flex;
     flex-direction: column;
-    gap: 5rem;
-    padding-block: 1.5rem 5rem;
+    gap: 4rem;
+    padding-block: 1.5rem 4.5rem;
     color: var(--ls-ink);
   }
 
@@ -1046,6 +1261,7 @@ const structuredData = {
   .ls > section:not(.hero) {
     content-visibility: auto;
     contain-intrinsic-size: auto 480px;
+    scroll-margin-top: 2rem;
   }
 
   :global(html[data-theme="dark"]) .ls {
@@ -1072,6 +1288,17 @@ const structuredData = {
     border-radius: 24px;
     background: var(--ls-paper);
     box-shadow: 0 1px 2px var(--ls-shadow-sm);
+  }
+
+  :global(html[data-theme="dark"]) .panel,
+  :global(html[data-theme="dark"]) .card,
+  :global(html[data-theme="dark"]) .step,
+  :global(html[data-theme="dark"]) .price-card,
+  :global(html[data-theme="dark"]) .hero-window {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.05),
+      0 2px 6px var(--ls-shadow-sm),
+      0 18px 36px -24px var(--ls-shadow);
   }
 
   .ls mark {
@@ -1152,6 +1379,13 @@ const structuredData = {
     }
   }
 
+  @media (min-width: 900px) {
+    .brand-pill {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+
   .brand-logo {
     flex-shrink: 0;
     width: 24px;
@@ -1183,9 +1417,21 @@ const structuredData = {
     white-space: nowrap;
   }
 
+  .hero-heading {
+    margin-top: 1.45rem;
+  }
+
+  .hero-kicker {
+    color: var(--ls-orange);
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    line-height: 1.4;
+  }
+
   .hero h1 {
-    margin-top: 1.5rem;
-    font-size: clamp(1.9rem, 3.6vw, 2.75rem);
+    margin-top: 0.35rem;
+    font-size: clamp(1.85rem, 3.5vw, 2.68rem);
     font-weight: 800;
     line-height: 1.26;
     letter-spacing: -0.015em;
@@ -1197,10 +1443,10 @@ const structuredData = {
   }
 
   .lead {
-    max-width: 31rem;
+    width: 100%;
     margin-top: 1.15rem;
     color: var(--ls-ink-soft);
-    font-size: clamp(0.95rem, 1.6vw, 1.04rem);
+    font-size: clamp(0.95rem, 1.55vw, 1.02rem);
     line-height: 1.75;
     text-wrap: pretty;
   }
@@ -1210,49 +1456,68 @@ const structuredData = {
     flex-wrap: wrap;
     justify-content: center;
     gap: 0.55rem;
+    width: 100%;
     margin-top: 1.35rem;
   }
 
   @media (min-width: 900px) {
     .hero-points {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, max-content));
-      justify-content: start;
-      gap: 0.7rem 0.75rem;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.65rem 0.65rem;
     }
   }
 
   .hero-points li {
     display: inline-flex;
     align-items: center;
-    gap: 0.35rem;
-    padding: 0.34rem 0.82rem;
+    gap: 0.4rem;
+    padding: 0.36rem 0.72rem 0.36rem 0.42rem;
     border: 1px solid var(--ls-line);
     border-radius: 999px;
     background: var(--ls-card);
     color: var(--ls-ink);
-    font-size: 0.82rem;
+    font-size: 0.79rem;
     font-weight: 500;
     white-space: nowrap;
   }
 
-  .hero-points li::before {
-    content: "✓";
+  .pt-no {
+    display: inline-grid;
+    place-items: center;
+    padding: 0.08rem 0.38rem;
+    border-radius: 999px;
+    background: var(--ls-green-soft);
     color: var(--ls-green);
+    font-family: var(--font-google-sans-code), monospace;
+    font-size: 0.72rem;
     font-weight: 700;
+    line-height: 1.25;
   }
 
   .cta-row {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 0.85rem;
-    margin-top: 1.75rem;
+    gap: 0.65rem;
+    width: 100%;
+    margin-top: 1.55rem;
+  }
+
+  .cta-row .btn {
+    padding: 0.75rem 1.1rem;
+    font-size: 0.92rem;
   }
 
   @media (min-width: 900px) {
     .cta-row {
-      justify-content: flex-start;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
+    }
+
+    .cta-row .btn {
+      width: 100%;
     }
   }
 
@@ -1368,13 +1633,33 @@ const structuredData = {
   }
 
   .hero-win-cap {
-    padding: 0.55rem 0.9rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem 1rem;
+    padding: 0.58rem 0.85rem;
     border-top: 1px solid var(--ls-line);
     background: var(--ls-paper-2);
     color: var(--ls-ink-soft);
-    font-size: 0.76rem;
+    font-size: 0.75rem;
     line-height: 1.45;
-    text-align: center;
+  }
+
+  .hero-win-cap span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    white-space: nowrap;
+  }
+
+  .hero-win-cap b {
+    padding: 0.05rem 0.38rem;
+    border-radius: 5px;
+    background: var(--ls-green-soft);
+    color: var(--ls-green);
+    font-size: 0.7rem;
+    font-weight: 700;
   }
 
   /* ---------- Section heads ---------- */
@@ -1500,10 +1785,8 @@ const structuredData = {
     margin-bottom: 1rem;
   }
 
-  /* ---------- Pain (Compact Editorial Quote Panel) ---------- */
+  /* ---------- Pain (Horizontal 3-Column Panel + Unified Footer) ---------- */
   .pain-panel {
-    max-width: 44rem;
-    margin-inline: auto;
     overflow: hidden;
     border: 1px solid var(--ls-line);
     border-radius: 20px;
@@ -1513,11 +1796,22 @@ const structuredData = {
       0 10px 24px -20px var(--ls-shadow);
   }
 
+  .pain-list {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  @media (min-width: 768px) {
+    .pain-list {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
   .pain-row {
     display: flex;
     align-items: flex-start;
-    gap: 0.9rem;
-    padding: 1.15rem 1.4rem;
+    gap: 0.75rem;
+    padding: 1.2rem 1.35rem;
     border-bottom: 1px solid var(--ls-line);
   }
 
@@ -1525,20 +1819,32 @@ const structuredData = {
     border-bottom: 0;
   }
 
-  .pain-mark {
+  @media (min-width: 768px) {
+    .pain-row {
+      border-right: 1px solid var(--ls-line);
+      border-bottom: 0;
+    }
+
+    .pain-row:last-child {
+      border-right: 0;
+    }
+  }
+
+  .pain-icon {
     display: grid;
     place-items: center;
     flex-shrink: 0;
-    width: 1.55rem;
-    height: 1.55rem;
-    margin-top: 0.15rem;
-    border-radius: 999px;
+    width: 2rem;
+    height: 2rem;
+    margin-top: 0.05rem;
+    border-radius: 10px;
     background: var(--ls-orange-soft);
     color: var(--ls-orange);
-    font-family: var(--font-google-sans-code), monospace;
-    font-size: 0.85rem;
-    font-weight: 700;
-    line-height: 1;
+  }
+
+  .pain-icon svg {
+    width: 1.05rem;
+    height: 1.05rem;
   }
 
   .pain-body h3 {
@@ -1623,6 +1929,18 @@ const structuredData = {
     display: grid;
     gap: 1.5rem;
     padding: 1.5rem 1.25rem;
+    animation: lsFadeUp 180ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  @keyframes lsFadeUp {
+    from {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
   }
 
   .try[hidden] {
@@ -1714,10 +2032,24 @@ const structuredData = {
   }
 
   .try-label {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
     color: var(--ls-ink-soft);
     font-size: 0.8rem;
     font-weight: 600;
     letter-spacing: 0.04em;
+  }
+
+  .try-genre {
+    padding: 0.1rem 0.48rem;
+    border-radius: 6px;
+    background: var(--ls-green-soft);
+    color: var(--ls-green);
+    font-size: 0.74rem;
+    font-weight: 700;
   }
 
   .try-highlight {
@@ -1758,6 +2090,20 @@ const structuredData = {
     box-shadow:
       0 1px 2px var(--ls-shadow-sm),
       0 10px 24px -20px var(--ls-shadow);
+    transition:
+      transform 200ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      box-shadow 200ms ease-out,
+      border-color 200ms ease-out;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .step:hover {
+      border-color: var(--ls-line-strong);
+      box-shadow:
+        0 2px 4px var(--ls-shadow-sm),
+        0 14px 28px -18px var(--ls-shadow);
+      transform: translateY(-2px);
+    }
   }
 
   .step > div {
@@ -1769,20 +2115,32 @@ const structuredData = {
     margin-bottom: 0.85rem;
   }
 
+  .step-kicker {
+    color: var(--ls-green);
+    font-family: var(--font-google-sans-code), monospace;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    line-height: 1.3;
+  }
+
   .step h3 {
-    margin-top: 0.15rem;
+    margin-top: 0.2rem;
   }
 
   .step-no {
     display: grid;
     place-items: center;
-    width: 2.4rem;
-    height: 2.4rem;
+    width: 2.6rem;
+    height: 2.6rem;
     border-radius: 12px;
     background: var(--ls-green-soft);
     color: var(--ls-green);
-    font-family: var(--font-google-sans-code), monospace;
-    font-weight: 700;
+  }
+
+  .step-no svg {
+    width: 1.25rem;
+    height: 1.25rem;
   }
 
   .shot {
@@ -1794,75 +2152,167 @@ const structuredData = {
     border-radius: 12px;
   }
 
-  /* ---------- Vs AI summary ---------- */
+  /* ---------- Deep Forest Contrast Band (VS AI Summary + Fit) ---------- */
+  .forest-band {
+    padding: 2.5rem 1.25rem;
+    border: 1px solid rgba(143, 181, 156, 0.22);
+    border-radius: 26px;
+    background: #1e2a23;
+    background-image:
+      radial-gradient(
+        ellipse 60% 45% at 50% 0%,
+        rgba(201, 95, 42, 0.18),
+        transparent 70%
+      ),
+      radial-gradient(rgba(143, 181, 156, 0.1) 1px, transparent 1px);
+    background-size:
+      100% 100%,
+      20px 20px;
+    color: #f4f1e6;
+    box-shadow: 0 24px 56px -28px rgba(20, 30, 24, 0.45);
+  }
+
+  @media (min-width: 768px) {
+    .forest-band {
+      padding: 3.25rem 2.75rem;
+    }
+  }
+
+  .forest-band .eyebrow {
+    color: #f0945a;
+  }
+
+  .forest-band .sec-head h2 {
+    color: #f7f4e8;
+  }
+
+  .forest-band .sec-sub {
+    color: #b7c2b9;
+  }
+
   .vs-wrap {
     overflow: hidden;
-    border: 1px solid var(--ls-line);
+    border: 1px solid rgba(244, 241, 230, 0.12);
     border-radius: 18px;
-    background: var(--ls-card);
+    background: rgba(255, 255, 255, 0.04);
   }
 
   .vs {
     width: 100%;
     border-collapse: collapse;
-    font-size: 0.95rem;
+    font-size: 0.94rem;
     line-height: 1.6;
     text-align: left;
   }
 
   .vs th,
   .vs td {
-    padding: 0.85rem 1rem;
+    padding: 0.9rem 1.1rem;
     vertical-align: top;
   }
 
   .vs thead th {
-    font-size: 0.95rem;
+    font-size: 0.94rem;
     font-weight: 700;
   }
 
   .vs tbody tr + tr {
-    border-top: 1px solid var(--ls-line);
+    border-top: 1px solid rgba(244, 241, 230, 0.1);
   }
 
   .vs tbody th {
     width: 6.5rem;
-    color: var(--ls-ink-soft);
-    font-size: 0.85rem;
+    color: #9eab9f;
+    font-size: 0.84rem;
     font-weight: 600;
   }
 
   .vs .vs-summary {
-    color: var(--ls-ink-soft);
+    color: #b4bfb6;
+  }
+
+  .vs-mark {
+    display: inline-block;
+    width: 1.15em;
+    font-family: var(--font-google-sans-code), monospace;
+    font-weight: 700;
+  }
+
+  .vs-mark.is-no {
+    color: rgba(244, 241, 230, 0.35);
+  }
+
+  .vs-mark.is-ok {
+    color: #7ee09b;
   }
 
   .vs thead .vs-summary {
-    background: var(--ls-paper-2);
+    background: rgba(255, 255, 255, 0.05);
+    color: #cfd8d1;
   }
 
   .vs td.vs-summary {
-    background: color-mix(in srgb, var(--ls-paper-2) 55%, transparent);
+    background: rgba(255, 255, 255, 0.02);
   }
 
   .vs .vs-liaoshu {
-    color: var(--ls-ink);
+    color: #f7f4e8;
     font-weight: 600;
   }
 
   .vs thead .vs-liaoshu {
-    background: var(--ls-green);
-    color: var(--ls-on-green);
+    background: #3a5c47;
+    color: #ffffff;
   }
 
   .vs td.vs-liaoshu {
-    background: var(--ls-green-soft);
+    background: rgba(126, 224, 155, 0.1);
   }
 
-  .vs-foot {
-    margin-top: 1rem;
-    color: var(--ls-ink-soft);
-    font-size: 0.9rem;
-    text-align: center;
+  .fit-grid {
+    display: grid;
+    gap: 0.9rem;
+    margin-top: 1.35rem;
+  }
+
+  @media (min-width: 768px) {
+    .fit-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .fit-box {
+    padding: 1.05rem 1.2rem;
+    border: 1px solid rgba(244, 241, 230, 0.12);
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.04);
+    font-size: 0.88rem;
+    line-height: 1.65;
+    color: #cad3cc;
+  }
+
+  .fit-box strong {
+    color: #ffffff;
+    font-weight: 600;
+  }
+
+  .fit-tag {
+    display: inline-block;
+    margin-bottom: 0.4rem;
+    padding: 0.12rem 0.55rem;
+    border-radius: 999px;
+    font-size: 0.74rem;
+    font-weight: 700;
+  }
+
+  .fit-box.is-yes .fit-tag {
+    background: rgba(126, 224, 155, 0.18);
+    color: #7ee09b;
+  }
+
+  .fit-box.is-no .fit-tag {
+    background: rgba(240, 148, 90, 0.18);
+    color: #f0945a;
   }
 
   @media (max-width: 639px) {
@@ -2031,10 +2481,32 @@ const structuredData = {
     font-weight: 600;
   }
 
-  .price-sub2 {
-    margin-top: 0.25rem;
+  .price-anchor {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem 0.6rem;
+    margin-top: 0.75rem;
+    padding: 0.42rem 0.9rem;
+    border: 1px dashed var(--ls-line-strong);
+    border-radius: 12px;
+    background: var(--ls-paper-2);
     color: var(--ls-ink-soft);
-    font-size: 0.92rem;
+    font-size: 0.82rem;
+    line-height: 1.45;
+  }
+
+  .price-anchor i {
+    color: var(--ls-orange);
+    font-family: var(--font-google-sans-code), monospace;
+    font-style: normal;
+    font-weight: 700;
+  }
+
+  .price-anchor strong {
+    color: var(--ls-ink);
+    font-weight: 700;
   }
 
   .price-list {
@@ -2124,18 +2596,53 @@ const structuredData = {
     }
   }
 
+  .install-search-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  .mini-copy {
+    flex-shrink: 0;
+    padding: 0.16rem 0.5rem;
+    border: 1px solid var(--ls-line-strong);
+    border-radius: 6px;
+    background: var(--ls-card);
+    color: var(--ls-ink);
+    font-size: 0.74rem;
+    font-weight: 600;
+    line-height: 1.4;
+    transition:
+      transform 140ms ease-out,
+      border-color 150ms ease-out,
+      background-color 150ms ease-out;
+  }
+
+  .mini-copy:active {
+    transform: scale(0.95);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .mini-copy:hover {
+      border-color: var(--ls-green);
+      background: var(--ls-green-soft);
+    }
+  }
+
   .install-pill {
     display: flex;
     align-items: center;
-    justify-content: center;
+    justify-content: space-between;
+    gap: 0.5rem;
     width: 100%;
     margin-top: auto;
-    padding: 0.58rem 0.9rem;
+    padding: 0.48rem 0.55rem 0.48rem 0.85rem;
     border: 1px dashed var(--ls-line-strong);
     border-radius: 12px;
     background: var(--ls-paper-2);
     color: var(--ls-ink);
-    font-size: 0.88rem;
+    font-size: 0.86rem;
     font-weight: 600;
     line-height: 1.4;
   }
@@ -2313,6 +2820,41 @@ const structuredData = {
     outline-offset: 0;
   }
 
+  .book-chips {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    color: var(--ls-ink-soft);
+    font-size: 0.78rem;
+  }
+
+  .book-chip {
+    padding: 0.16rem 0.55rem;
+    border: 1px solid var(--ls-line);
+    border-radius: 999px;
+    background: var(--ls-card);
+    color: var(--ls-ink);
+    font-size: 0.78rem;
+    font-weight: 500;
+    transition:
+      border-color 150ms ease-out,
+      background-color 150ms ease-out,
+      transform 140ms ease-out;
+  }
+
+  .book-chip:active {
+    transform: scale(0.96);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .book-chip:hover {
+      border-color: var(--ls-green);
+      background: var(--ls-green-soft);
+    }
+  }
+
   .prompt {
     display: flex;
     align-items: center;
@@ -2436,13 +2978,32 @@ const structuredData = {
   .lightbox img {
     display: block;
     max-width: min(94vw, 68rem);
-    max-height: 86vh;
+    max-height: 84vh;
     width: auto;
     height: auto;
     border-radius: 14px;
     background: #fff;
     box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
     cursor: zoom-out;
+    animation: lsZoomIn 180ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  @keyframes lsZoomIn {
+    from {
+      opacity: 0;
+      transform: scale(0.96);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  .lightbox-hint {
+    margin-top: 0.65rem;
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 0.8rem;
+    text-align: center;
   }
 
   .lightbox-close {

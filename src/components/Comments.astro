@@ -1,80 +1,89 @@
 ---
-import { SITE } from "@/config";
+
 ---
 
 <section id="giscus-wrapper" class="mt-12"></section>
 
 <script is:inline data-astro-rerun>
-  function getGiscusTheme() {
-    const theme = document.documentElement.getAttribute("data-theme");
-    return theme === "dark" ? "transparent_dark" : "light";
-  }
+  (() => {
+    function getGiscusTheme() {
+      const theme = document.documentElement.getAttribute("data-theme");
+      return theme === "dark" ? "transparent_dark" : "light";
+    }
 
-  function loadGiscus() {
-    const container = document.getElementById("giscus-wrapper");
-    if (!container) return;
-    
-    // Clear previous instance if it exists (for view transitions)
-    container.innerHTML = "";
+    function loadGiscus() {
+      const container = document.getElementById("giscus-wrapper");
+      if (!container) return;
 
-    const script = document.createElement("script");
-    script.src = "https://giscus.app/client.js";
-    script.setAttribute("data-repo", "xiaoker/xiaokerblog");
-    script.setAttribute("data-repo-id", "R_kgDOQvKniw");
-    script.setAttribute("data-category", "Announcements");
-    script.setAttribute("data-category-id", "DIC_kwDOQvKni84C0Qq9");
-    script.setAttribute("data-mapping", "pathname");
-    script.setAttribute("data-strict", "0");
-    script.setAttribute("data-reactions-enabled", "1");
-    script.setAttribute("data-emit-metadata", "0");
-    script.setAttribute("data-input-position", "top");
-    script.setAttribute("data-theme", getGiscusTheme());
-    script.setAttribute("data-lang", "zh-CN");
-    script.setAttribute("crossorigin", "anonymous");
-    script.async = true;
+      // Clear previous instance if it exists (for view transitions)
+      container.innerHTML = "";
 
-    container.appendChild(script);
-  }
+      const script = document.createElement("script");
+      script.src = "https://giscus.app/client.js";
+      script.setAttribute("data-repo", "xiaoker/xiaokerblog");
+      script.setAttribute("data-repo-id", "R_kgDOQvKniw");
+      script.setAttribute("data-category", "Announcements");
+      script.setAttribute("data-category-id", "DIC_kwDOQvKni84C0Qq9");
+      script.setAttribute("data-mapping", "pathname");
+      script.setAttribute("data-strict", "0");
+      script.setAttribute("data-reactions-enabled", "1");
+      script.setAttribute("data-emit-metadata", "0");
+      script.setAttribute("data-input-position", "top");
+      script.setAttribute("data-theme", getGiscusTheme());
+      script.setAttribute("data-lang", "zh-CN");
+      script.setAttribute("crossorigin", "anonymous");
+      script.async = true;
 
-  loadGiscus();
+      container.appendChild(script);
+    }
 
-  // Handle theme toggle dynamic updates
-  function updateGiscusTheme() {
-    const iframe = document.querySelector("iframe.giscus-frame");
-    if (!iframe || !iframe.contentWindow) return;
-    
-    iframe.contentWindow.postMessage(
-      {
-        giscus: {
-          setConfig: {
-            theme: getGiscusTheme(),
+    // Speculation Rules prerender 阶段不提前挂载跨域 iframe，激活页面后立刻加载
+    if (document.prerendering) {
+      document.addEventListener("prerenderingchange", loadGiscus, {
+        once: true,
+      });
+    } else {
+      loadGiscus();
+    }
+
+    // Handle theme toggle dynamic updates
+    function updateGiscusTheme() {
+      const iframe = document.querySelector("iframe.giscus-frame");
+      if (!iframe || !iframe.contentWindow) return;
+
+      iframe.contentWindow.postMessage(
+        {
+          giscus: {
+            setConfig: {
+              theme: getGiscusTheme(),
+            },
           },
         },
-      },
-      "https://giscus.app"
-    );
-  }
+        "https://giscus.app"
+      );
+    }
 
-  // Observe theme changes on the html element
-  const observer = new MutationObserver((mutations) => {
-    mutations.forEach((mutation) => {
-      if (mutation.attributeName === "data-theme") {
-        updateGiscusTheme();
-      }
+    // Observe theme changes on the html element
+    const observer = new MutationObserver(mutations => {
+      mutations.forEach(mutation => {
+        if (mutation.attributeName === "data-theme") {
+          updateGiscusTheme();
+        }
+      });
     });
-  });
 
-  observer.observe(document.documentElement, {
-    attributes: true,
-    attributeFilter: ["data-theme"],
-  });
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-theme"],
+    });
 
-  // Disconnect observer when navigating away to prevent memory leaks
-  document.addEventListener(
-    "astro:before-swap",
-    () => {
-      observer.disconnect();
-    },
-    { once: true }
-  );
+    // Disconnect observer when navigating away to prevent memory leaks
+    document.addEventListener(
+      "astro:before-swap",
+      () => {
+        observer.disconnect();
+      },
+      { once: true }
+    );
+  })();
 </script>

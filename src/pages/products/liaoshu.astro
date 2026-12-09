@@ -51,6 +51,7 @@ const books = [
       "四幕剧一条主线：把几十万年人类史压成「认知革命 → 农业革命 → 融合统一 → 科学革命」。",
     image: "/images/products/liaoshu/map-sapiens.jpg",
     imageWebp: "/images/products/liaoshu/map-sapiens.webp",
+    imageAvif: "/images/products/liaoshu/map-sapiens.avif",
     imageWidth: 1024,
     imageHeight: 864,
     imageAlt:
@@ -65,6 +66,7 @@ const books = [
       "全书总开关：先提炼出「底层逻辑 + 环境变量 = 方法论」，后面五章都是在给这个公式填血肉。",
     image: "/images/products/liaoshu/map-logic.jpg",
     imageWebp: "/images/products/liaoshu/map-logic.webp",
+    imageAvif: "/images/products/liaoshu/map-logic.avif",
     imageWidth: 1024,
     imageHeight: 668,
     imageAlt:
@@ -79,6 +81,7 @@ const books = [
       "从故事到方法：把人物传记拆成「四场硬仗验证 + 两个外篇法门」的两步论证链。",
     image: "/images/products/liaoshu/map-wangyangming.jpg",
     imageWebp: "/images/products/liaoshu/map-wangyangming.webp",
+    imageAvif: "/images/products/liaoshu/map-wangyangming.avif",
     imageWidth: 1024,
     imageHeight: 851,
     imageAlt:
@@ -318,8 +321,8 @@ const structuredData = {
     <link
       rel="preload"
       as="image"
-      href="/images/products/liaoshu/hero-chat-demo.webp"
-      type="image/webp"
+      href="/images/products/liaoshu/hero-chat-demo.avif"
+      type="image/avif"
       fetchpriority="high"
     />
   </Fragment>
@@ -401,6 +404,10 @@ const structuredData = {
             </div>
             <picture>
               <source
+                srcset="/images/products/liaoshu/hero-chat-demo.avif"
+                type="image/avif"
+              />
+              <source
                 srcset="/images/products/liaoshu/hero-chat-demo.webp"
                 type="image/webp"
               />
@@ -410,7 +417,7 @@ const structuredData = {
                 alt="腾讯 WorkBuddy 中「聊书」真实对话界面：先画《助推》核心逻辑图，再抛出两个互动问题引导思考"
                 width="1080"
                 height="1087"
-                decoding="async"
+                decoding="sync"
                 fetchpriority="high"
                 data-zoomable
                 title="点击放大查看原图"
@@ -595,6 +602,7 @@ const structuredData = {
                     </button>
                   </div>
                   <picture>
+                    <source srcset={b.imageAvif} type="image/avif" />
                     <source srcset={b.imageWebp} type="image/webp" />
                     <img
                       class="try-shot"
@@ -605,7 +613,7 @@ const structuredData = {
                       loading="lazy"
                       decoding="async"
                       data-zoomable
-                      data-tab-img={b.imageWebp}
+                      data-tab-img={b.imageAvif}
                       title="点击放大查看原图"
                     />
                   </picture>
@@ -806,6 +814,10 @@ const structuredData = {
             <figure class="price-skill-card">
               <picture>
                 <source
+                  srcset="/images/products/liaoshu/skill-card.avif"
+                  type="image/avif"
+                />
+                <source
                   srcset="/images/products/liaoshu/skill-card.webp"
                   type="image/webp"
                 />
@@ -907,6 +919,10 @@ const structuredData = {
         </ol>
         <figure class="install-shot panel">
           <picture>
+            <source
+              srcset="/images/products/liaoshu/install-workbuddy.avif"
+              type="image/avif"
+            />
             <source
               srcset="/images/products/liaoshu/install-workbuddy.webp"
               type="image/webp"

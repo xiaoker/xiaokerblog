@@ -66,11 +66,8 @@ const structuredData = customStructuredData ?? defaultStructuredData;
     <meta name="generator" content={Astro.generator} />
 
     <!-- Load Fonts -->
-    <!-- Google Sans Code (code font only) -->
-    <Font
-      cssVariable="--font-google-sans-code"
-      preload={[{ subset: "latin", weight: 400, style: "normal" }]}
-    />
+    <!-- Google Sans Code (code blocks & monospace labels only; do not block LCP) -->
+    <Font cssVariable="--font-google-sans-code" />
 
     <!-- General Meta Tags -->
     <title>{title}</title>
